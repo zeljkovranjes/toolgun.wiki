@@ -9,6 +9,7 @@
 - [Doctor](Doctor)
 - [Projects](Projects)
 - [New projects](New-Projects)
+- [GUI](GUI)
 
 **Reference**
 
