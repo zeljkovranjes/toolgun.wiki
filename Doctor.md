@@ -42,7 +42,7 @@ Problems
 |---|---|
 | `--engine DIR` | Report on this install, as in [Engine](Engine) |
 | `--offline` | Leave GitHub alone: no Upstream section |
-| `--json` | One JSON object with every field below and `problems` |
+| `--json` | One JSON object with every field below and `problems`: a list of objects with `kind` (such as `Passed_Over` or `Steam_Update`), `severity` (`error` or `warning`), `message` (the line the text report prints) and `hint` (what to do about it) |
 
 The command always exits with 0; problems are listed, not failed on.
 
