@@ -1,9 +1,10 @@
 # toolgun
 
-toolgun is a command line toolkit for s&box developers, written in [Odin]. It
-works on projects and the s&box install from outside the editor, as s&box
-phases out editor libraries: it checks project files by the engine's own rules,
-makes new projects from the install's templates, and finds the install.
+toolgun is a toolkit for s&box developers, written in [Odin]: a command line
+tool and a desktop app. It works on projects and the s&box install from outside
+the editor, as s&box phases out editor libraries: it checks project files by
+the engine's own rules, makes new projects from the install's templates, opens
+projects in the editor, and finds the install.
 
 [Odin]: https://odin-lang.org
 
@@ -19,7 +20,8 @@ $ toolgun project check ~/MyGame
 3. [Projects](Projects): show, list and check projects.
 4. [New projects](New-Projects): make a project from a template.
 5. [Doctor](Doctor): the machine, the install and what is out of date.
-6. [Troubleshooting](Troubleshooting): when something does not run.
+6. [GUI](GUI): all of the above in a window.
+7. [Troubleshooting](Troubleshooting): when something does not run.
 
 Every command exits with 0 when it worked, 1 when it failed or a checked
 project has an error, and 2 for a bad command line.
