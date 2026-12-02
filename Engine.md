@@ -85,6 +85,7 @@ that finds one install saves it too, so the disk is searched once.
 |---|---|
 | Not a terminal (a script, a pipe, `doctor --json`) | Nothing is asked: the first install is used, and the list says so on standard error |
 | `toolgun engine --choose` | The saved choice is ignored: every place is tried again and toolgun asks |
+| `toolgun engine --use DIR` | DIR is checked, saved as the install to use, and shown; nothing else is tried |
 | The saved install is gone (moved, uninstalled) | It is listed under **passed over**, and toolgun looks and asks again |
 | `--engine DIR` | Used for that run only; the saved choice stays |
 
