@@ -16,9 +16,9 @@ tests/
 
 | Layer | Depends on | Holds |
 |---|---|---|
-| `domain` | `jsondoc` | `Project`, `Project_Settings`, `Package_Ident`, `check_config`, `Template`, `Engine`. Nothing here reads the disk or the environment. |
-| `usecases` | `domain`, `jsondoc`, `keyvalues` | `find_engine`, `find_project`, `load_project`, `list_projects`, `check_project`, `list_templates`, `create_project`, and the ports `File_System` and `Environment` |
-| `adapters` | `usecases` | `os_services`, the ports on `core:os`, with folder listing on `getdents` on Linux |
+| `domain` | `jsondoc`, `keyvalues` | `Project`, `Project_Settings`, `Package_Ident`, `check_config`, `Template`, `Engine`, `Engine_Version`, `Steam_App`, `Upstream`, `Report` and `report_problems`. Nothing here reads the disk or the environment. |
+| `usecases` | `domain`, `jsondoc`, `keyvalues` | `find_engine`, `find_project`, `load_project`, `list_projects`, `check_project`, `list_templates`, `create_project`, `doctor`, and the ports `File_System`, `Environment`, `System_Probe` and `Http` |
+| `adapters` | `usecases` | `os_services`, the ports on `core:os`, `core:sys/info` and `curl`, with folder listing on `getdents` on Linux |
 | `cli` | all of the above | The composition root: `main` builds the services and each command calls one use case |
 
 Use cases take a `Services` value holding the ports, and return results and
@@ -37,3 +37,4 @@ changes:
 | `jsondoc.parse` | The engine's `Json` options: comments skipped, names matched without case |
 | `jsondoc.to_string` | `WriteIndented` with `UnsafeRelaxedJsonEscaping` |
 | `usecases.find_engine` | `sbox-cli`'s skill, "Find sbox-cli" |
+| `domain.parse_engine_version` | `Application.TryLoadVersionInfo` |
