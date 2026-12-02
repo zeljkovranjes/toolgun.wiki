@@ -81,6 +81,20 @@ Package idents are read as `Package.TryParseIdentParts` reads them:
 `org.package` or `org/package`, or an `sbox.game` or `asset.party` URL, each
 with an optional `#version` that is a whole number. `#local` is not a version.
 
+## Open a project in s&box
+
+```console
+$ toolgun project open games/testbox --dry-run
+steam -applaunch 2129370 -project 'Z:\mnt\projects\sbox\games\testbox\testbox.sbproj'
+```
+
+Starts the editor on the project and returns. A native install runs its
+`sbox-dev -project PATH`; on Windows, `sbox-dev.exe`. The Windows build on
+Linux or macOS goes through Steam, which starts it under Proton with the path as
+Wine sees it (`Z:\` is `/`). `--dry-run` prints the command instead, and
+`--engine DIR` picks the install as in [Engine](Engine). The project goes first
+in the recent projects the [GUI](GUI) lists.
+
 ## Next
 
 [New projects](New-Projects) makes a project from a template.
