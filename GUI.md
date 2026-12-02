@@ -20,7 +20,7 @@ $ build/toolgun-gui
 | Project | One project's settings and findings, errors first, **Open in s&box**, **Open .sbproj** and **Check again** |
 | New project | Template, title and folder, the path that will be made, and why **Create project** is not ready yet |
 | Doctor | Problems first with what to do about each and a **Fix** for those toolgun can put right, then the report; **Copy report** and **Copy as JSON** copy what `toolgun doctor` and `toolgun doctor --json` print |
-| Install | Every install found, the one in use, the places passed over, **Choose folder…** for one toolgun did not find, and **Update…**. Below: the [hook](Hook), on or off, the launch options it edits for each Steam user, **Turn on**/**Turn off** (restarting Steam when it must), and the hook's latest log lines |
+| Install | Every install found, the one in use, **Choose folder…** for one toolgun did not find, **Update…**, and the [hook](Hook) with **Turn on**/**Turn off** |
 
 With no s&box found, Home and Install show **s&box isn't set up** with the
 choices for the system; picking one opens the setup window: its steps, a live

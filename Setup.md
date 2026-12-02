@@ -1,9 +1,9 @@
 # Setup
 
 When toolgun finds no s&box, it offers to set it up: `toolgun setup`, or the
-**s&box isn't set up** card on the [GUI](GUI)'s home and Install screens. With
-an install that does not run, `toolgun doctor --fix` (or **Fix** in Doctor's
-Problems) puts right what it can.
+**s&box isn't set up** card in the [GUI](GUI). When s&box is installed but
+won't run, `toolgun doctor --fix` (or **Fix** under Doctor's Problems) puts
+right what it can.
 
 ```console
 $ toolgun setup --dry-run
@@ -11,27 +11,23 @@ $ toolgun setup
 $ toolgun doctor --fix
 ```
 
-Every step is checked before and after it runs, so running setup again does
-only what is still missing. A step that needs root prints its command for you
-to run instead; on macOS it asks through the system's password dialog.
+Running setup again only does what is still missing. Anything that needs your
+password asks for it through the system's dialog, or prints the command for you.
 
-| System | Route |
+| System | What setup does |
 |---|---|
-| Linux with Steam | Installs s&box and its editor through Steam, sets Proton for them when Steam has none, checks Vulkan, and puts the [hook](Hook) (or `env -u DOTNET_ROOT`) in their launch options |
-| Linux without Steam | Installs Steam from Flathub for your user when `flatpak` is there, starts it and waits for you to sign in; otherwise prints your distribution's command |
-| Linux from source (`--source`) | Clones `sbox-public` (into `--folder`, `~/sbox-public` by default), installs the .NET SDK it asks for into `~/.dotnet`, runs `Setup.sh` and checks the native build starts |
-| macOS | See [macOS](macOS): Wine, Windows Steam and s&box in toolgun's own prefix |
+| Linux with Steam | Installs s&box and its editor through Steam, picks a Proton that runs them, and adds the [hook](Hook) |
+| Linux without Steam | Installs Steam from Flathub, then waits for you to sign in |
+| Linux from source (`--source`) | Clones `sbox-public`, installs the .NET SDK it needs and builds it |
+| macOS | Everything on the [macOS](macOS) page |
 | Windows | Installs s&box and its editor through Steam |
 
 ## What `doctor --fix` puts right
 
-| Problem | Fix |
+| Problem | |
 |---|---|
-| `DOTNET_ROOT` or `DOTNET_ROOT_X64` set to a Linux path reaches s&box under Proton: "You must install .NET Desktop Runtime" | toolgun's `run` in the launch options clears them; `--no-hook` uses `env -u` instead. Doctor names the file that sets the variable |
-| Steam started from a terminal passes that terminal's variables to games | Steam is restarted with the desktop session's environment |
-| Steam restarted from a terminal cannot open the display ("Authorization required") | Restarts get the desktop's `XAUTHORITY` |
-| The native build's .NET SDK is missing or not the version `global.json` asks for | Installed into `~/.dotnet` |
-| A Proton version that does not run s&box | Set to one that does, with Steam closed |
-
-Steam's own settings are only edited while Steam is closed: setup restarts it,
-and refuses while s&box runs.
+| "You must install .NET Desktop Runtime" when the editor starts under Proton | A `DOTNET_ROOT` from your shell setup reached s&box; toolgun keeps it away from s&box and tells you which file sets it |
+| Games started from Steam behave differently after Steam was started from a terminal | Steam is restarted the way your desktop starts it |
+| A Proton version that can't run s&box | Switched to one that can |
+| The .NET SDK a source build needs is missing or too old | Installed |
+| Your projects sit on an NTFS drive mounted with ntfs-3g, which adds about 45 s to every editor launch | The drive is switched to the kernel's ntfs3 driver, or `toolgun project move` moves the project to a fast drive |

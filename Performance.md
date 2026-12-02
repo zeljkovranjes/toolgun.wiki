@@ -25,16 +25,3 @@ Measured on a Ryzen 7 7800X3D, warm cache:
 | `doctor` | Cached | 2 ms |
 | `./build.sh` | | 0.9 s |
 | `./build.sh test` | | 2 ms to run |
-
-## The editor
-
-The [hook](Hook) makes s&box's editor itself faster and lighter, in memory.
-bullshido through Steam and Proton:
-
-| | Stock | With the hook |
-|---|---:|---:|
-| Editor window, nothing changed | 99.3 s | 79.4 s |
-| Memory 20 s after the window | 6.0 GB | 4.3 GB |
-| Fresh clone, cache filled | 106.4 s | 47.8 s |
-
-The [Hook](Hook) page has the native build's numbers, and [macOS](macOS) a Mac's.
