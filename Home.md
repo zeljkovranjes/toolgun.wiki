@@ -18,7 +18,8 @@ $ toolgun project check ~/MyGame
 2. [Engine](Engine): how toolgun finds s&box.
 3. [Projects](Projects): show, list and check projects.
 4. [New projects](New-Projects): make a project from a template.
-5. [Troubleshooting](Troubleshooting): when something does not run.
+5. [Doctor](Doctor): the machine, the install and what is out of date.
+6. [Troubleshooting](Troubleshooting): when something does not run.
 
 Every command exits with 0 when it worked, 1 when it failed or a checked
 project has an error, and 2 for a bad command line.

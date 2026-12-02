@@ -6,6 +6,7 @@
 
 **Commands**
 
+- [Doctor](Doctor)
 - [Projects](Projects)
 - [New projects](New-Projects)
 
