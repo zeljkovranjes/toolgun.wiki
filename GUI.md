@@ -15,7 +15,7 @@ $ build/toolgun-gui
 
 | Screen | What it shows |
 |---|---|
-| Home | The first screen: one drop area that fills the window, with toolgun's name, **New project** and **Open project…** centred in it. At the top right: the install in use, upstream's newest version and whether the install is up to date (`latest 26.12.01`, `1 release behind, update ready in Steam`), from the Doctor report the window reads at start |
+| Home | The first screen: one drop area that fills the window, with toolgun's name, **New project** and **Open project…** centred in it. At the top right: the install's version and whether it is up to date (Up to date, Update available, Update ready in Steam, Behind master, Not a public release), from the Doctor report the window reads at start. Hovering it shows the latest release, how far behind, the Steam build waiting and what to do; a click opens Doctor |
 | Projects | A folder's projects with their check result, a filter over title, ident and path, the recent projects, and **Open project…** for a `.sbproj` anywhere |
 | Project | One project's settings and findings, errors first, **Open in s&box**, **Open .sbproj** and **Check again** |
 | New project | Template, title and folder, the path that will be made, and why **Create project** is not ready yet |
