@@ -15,21 +15,25 @@ $ build/toolgun-gui
 
 | Screen | What it shows |
 |---|---|
+| Home | The first screen: toolgun's name and the install in use, centred, a drop area for a project, **New project** and **Open project…** |
 | Projects | A folder's projects with their check result, a filter over title, ident and path, the recent projects, and **Open project…** for a `.sbproj` anywhere |
 | Project | One project's settings and findings, errors first, **Open in s&box**, **Open .sbproj** and **Check again** |
 | New project | Template, title and folder, the path that will be made, and why **Create project** is not ready yet |
 | Doctor | Problems first with what to do about each, then the report; **Copy report** and **Copy as JSON** copy what `toolgun doctor` and `toolgun doctor --json` print |
 | Install | Every install found, the one in use, the places passed over, **Choose folder…** for one toolgun did not find |
 
-The left side lists the screens and the install in use.
+Every screen but Home has the screens and the install in use on the left;
+toolgun's name there goes back to Home.
 
 ## Open project
 
 **Open project…** takes a `.sbproj` or a folder in a project, checks it and
-shows it; it goes first in the recent projects. **Open in s&box** starts the
-editor on it, as `toolgun project open` does: the native `sbox-dev`, or for the
-Windows build on Linux `steam -applaunch 2129370 -project Z:\…`. The command
-that ran is shown under the button.
+shows it; it goes first in the recent projects. A `.sbproj` or project folder
+dragged onto the window opens the same way, from any screen. **Open in s&box**
+starts the editor on it, as `toolgun project open` does: the native
+`sbox-dev`, or for the Windows build on Linux
+`steam -applaunch 2129370 -project Z:\…`. The command that ran is shown under
+the button. The back link returns to the screen the project was opened from.
 
 ## Keys
 
@@ -72,10 +76,10 @@ $ SDL_VIDEO_DRIVER=offscreen build/toolgun-gui --screenshot projects.bmp \
 
 | Option | Does |
 |---|---|
-| `--screen NAME` | `projects`, `project`, `doctor`, `install` or `new_project` |
+| `--screen NAME` | `home` (the default), `projects`, `project`, `doctor`, `install` or `new_project` |
 | `--folder DIR` | List the projects in DIR |
 | `--project PATH` | Open the project |
-| `--input STEPS` | Input before the screenshot: `click X,Y`, `type TEXT`, `key NAME` or `key ctrl+A`, separated by `;` |
+| `--input STEPS` | Input before the screenshot: `click X,Y`, `type TEXT`, `key NAME`, `key ctrl+A` or `drop PATH`, separated by `;` |
 | `--scale N`, `--theme dark\|light`, `--size WxH` | Display scale, theme and window size |
 
 The run saves settings like any other, so point `XDG_CONFIG_HOME` at a scratch
