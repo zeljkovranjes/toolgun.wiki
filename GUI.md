@@ -1,0 +1,89 @@
+# GUI
+
+`toolgun-gui` is the desktop app: the same use cases as the command line, in a
+window drawn with [Clay] and SDL3. Each screen shows the `toolgun` command that
+does the same thing, with a button to copy it.
+
+[Clay]: https://github.com/nicbarker/clay
+
+```console
+$ ./build.sh gui
+$ build/toolgun-gui
+```
+
+## Screens
+
+| Screen | What it shows |
+|---|---|
+| Projects | A folder's projects with their check result, a filter over title, ident and path, the recent projects, and **Open project…** for a `.sbproj` anywhere |
+| Project | One project's settings and findings, errors first, **Open in s&box**, **Open .sbproj** and **Check again** |
+| New project | Template, title and folder, the path that will be made, and why **Create project** is not ready yet |
+| Doctor | Problems first with what to do about each, then the report; **Copy report** and **Copy as JSON** copy what `toolgun doctor` and `toolgun doctor --json` print |
+| Install | Every install found, the one in use, the places passed over, **Choose folder…** for one toolgun did not find |
+
+The left side lists the screens and the install in use.
+
+## Open project
+
+**Open project…** takes a `.sbproj` or a folder in a project, checks it and
+shows it; it goes first in the recent projects. **Open in s&box** starts the
+editor on it, as `toolgun project open` does: the native `sbox-dev`, or for the
+Windows build on Linux `steam -applaunch 2129370 -project Z:\…`. The command
+that ran is shown under the button.
+
+## Keys
+
+| Key | Does |
+|---|---|
+| Ctrl+O | Open project… |
+| Ctrl+N | New project |
+| F5 | Refresh the list, check the project again, run Doctor again, or look for installs again |
+| Tab, Shift+Tab | Move between controls |
+| Up, Down, Home, End | Move in a list |
+| Enter | Open the selected project; create the project from any field of the form |
+| Esc | Leave the New project form |
+| Ctrl+A, Ctrl+C, Ctrl+V, Ctrl+X | In text fields |
+
+## Settings
+
+The app keeps the projects folder and the last folder for new projects in
+`gui.json`, next to toolgun's `settings.json` (see [Engine](Engine)). The
+install in use and the recent projects are shared with the command line.
+
+## How it stays fast
+
+Reading the disk, the lookup, Doctor and GitHub run on worker threads, each
+with its own arena; the window draws only on input or while a job runs, so an
+idle window takes no CPU. Long jobs show what they have done so far and can be
+cancelled. Text is drawn from a glyph atlas built from the fonts in the binary
+(Inter and Roboto Mono), at the display's scale, so it is sharp at 100% to 200%.
+The theme follows the OS's dark or light setting.
+
+## Screenshots without a display
+
+`toolgun-gui --screenshot FILE.bmp` draws a screen, waits for its jobs, saves
+the frame and exits, which checks a screen at any scale and theme from a
+script:
+
+```console
+$ SDL_VIDEO_DRIVER=offscreen build/toolgun-gui --screenshot projects.bmp \
+    --folder ~/games --scale 1.5 --theme light --size 1650x1080
+```
+
+| Option | Does |
+|---|---|
+| `--screen NAME` | `projects`, `project`, `doctor`, `install` or `new_project` |
+| `--folder DIR` | List the projects in DIR |
+| `--project PATH` | Open the project |
+| `--input STEPS` | Input before the screenshot: `click X,Y`, `type TEXT`, `key NAME` or `key ctrl+A`, separated by `;` |
+| `--scale N`, `--theme dark\|light`, `--size WxH` | Display scale, theme and window size |
+
+The run saves settings like any other, so point `XDG_CONFIG_HOME` at a scratch
+folder to keep them out of yours.
+
+## Platforms
+
+Clay ships prebuilt for Linux x64, macOS (x64 and arm64) and Windows x64. On
+Linux and macOS, `build.sh` builds Odin's `stb_truetype` once when the Odin
+install lacks it. The app is tried on Linux; Windows and macOS build but are
+untested.
