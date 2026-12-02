@@ -20,7 +20,7 @@ uninstall toolgun, turn the hook off first.
 
 | | |
 |---|---|
-| Opening a project | Project, editor and library code is compiled once and loaded from a cache while it is unchanged |
+| Opening a project | Project, editor and library code is compiled once and loaded from a cache while it is unchanged; game mounts (Half-Life 2 and the rest) load beside the project instead of before it; garbage collection runs on several threads (half your processors), so the start pauses 1.4 s for it instead of 5 |
 | Compiling | Compiled assets and shaders are kept in a cache and restored when nothing changed |
 | Memory | Less of it: the compiler doesn't run for cached code, and memory left over from loading is given back before the editor window shows |
 | macOS | What s&box needs to run under Wine; see [macOS](macOS) |
@@ -60,6 +60,7 @@ ntfs3 driver, or `toolgun project move` moves the project to a fast drive.
 ## When something goes wrong
 
 Turn single parts off with `TOOLGUN_SPEED_OFF=name,…` (or `all`), or for Steam
-launches by writing the names into `speed-off` beside the hook. `toolgun hook`
-shows the last lines of the hook's log, which says what each part did or why
-it stepped aside.
+launches by writing the names into `speed-off` beside the hook. For the
+collector, put `DOTNET_gcServer=0` in `environment` beside the hook. `toolgun
+hook` shows the last lines of the hook's log, which says what each part did or
+why it stepped aside.
