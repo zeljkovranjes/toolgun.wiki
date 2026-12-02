@@ -3,6 +3,8 @@
 - [Home](Home)
 - [Installation](Installation)
 - [Engine](Engine)
+- [Setup](Setup)
+- [macOS](macOS)
 
 **Commands**
 
@@ -11,6 +13,7 @@
 - [Projects](Projects)
 - [New projects](New-Projects)
 - [GUI](GUI)
+- [Hook](Hook)
 
 **Reference**
 
