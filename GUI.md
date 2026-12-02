@@ -15,15 +15,27 @@ $ build/toolgun-gui
 
 | Screen | What it shows |
 |---|---|
-| Home | The first screen: one drop area that fills the window, with toolgun's name, **New project** and **Open project…** centred in it. At the top right: the install's version and whether it is up to date (Up to date, Update available, Update ready in Steam, Behind master, Not a public release), from the Doctor report the window reads at start. Hovering it shows the latest release, how far behind, the Steam build waiting and what to do; a click opens Doctor |
+| Home | The first screen: one drop area that fills the window, with toolgun's name, **New project** and **Open project…** centred in it. At the top right: the install's version and whether it is up to date (Up to date, Update ready, Update available, Behind master, Not a public release), from the Doctor report the window reads at start, or how an update goes while one runs. Hovering it shows the latest release, how far behind, the Steam build waiting and what to do; a click opens the update window when there is an update, Doctor otherwise |
 | Projects | A folder's projects with their check result, a filter over title, ident and path, the recent projects, and **Open project…** for a `.sbproj` anywhere |
 | Project | One project's settings and findings, errors first, **Open in s&box**, **Open .sbproj** and **Check again** |
 | New project | Template, title and folder, the path that will be made, and why **Create project** is not ready yet |
 | Doctor | Problems first with what to do about each, then the report; **Copy report** and **Copy as JSON** copy what `toolgun doctor` and `toolgun doctor --json` print |
-| Install | Every install found, the one in use, the places passed over, **Choose folder…** for one toolgun did not find |
+| Install | Every install found, the one in use, the places passed over, **Choose folder…** for one toolgun did not find, and **Update…** |
 
 Every screen but Home has the screens and the install in use on the left;
 toolgun's name there goes back to Home.
+
+## Update
+
+The update window lists every install toolgun knows of, how each is updated
+(see [Update](Update)), those with the same version, and ticks the one in use.
+**Update** shows each install's state (Waiting for s&box to close, Waiting for
+Steam, Queued in Steam, Downloading 45%, Installing 80%, Pulling from GitHub,
+Building, Up to date, Failed) with a progress bar and the latest line of its
+log. **Show console** shows every step with the local time, kept on the newest
+line until you scroll up; **Copy log** copies it all. **Hide** leaves the
+update running, its state on the front page; **Stop** stops following it
+(Steam goes on by itself). The screen under the window takes no input.
 
 ## Open project
 
