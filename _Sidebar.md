@@ -7,6 +7,7 @@
 **Commands**
 
 - [Doctor](Doctor)
+- [Update](Update)
 - [Projects](Projects)
 - [New projects](New-Projects)
 - [GUI](GUI)
