@@ -15,7 +15,7 @@ $ build/toolgun-gui
 
 | Screen | What it shows |
 |---|---|
-| Home | The first screen: toolgun's name and the install in use, centred, a drop area for a project, **New project** and **Open project…** |
+| Home | The first screen: one drop area that fills the window, with toolgun's name, **New project** and **Open project…** centred in it and the install in use at the top right |
 | Projects | A folder's projects with their check result, a filter over title, ident and path, the recent projects, and **Open project…** for a `.sbproj` anywhere |
 | Project | One project's settings and findings, errors first, **Open in s&box**, **Open .sbproj** and **Check again** |
 | New project | Template, title and folder, the path that will be made, and why **Create project** is not ready yet |
