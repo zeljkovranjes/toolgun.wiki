@@ -20,5 +20,8 @@ Measured on a Ryzen 7 7800X3D, warm cache:
 | `project list` with `getdents` | Same | 0.37 s |
 | `project check` | One project | 3 ms |
 | `engine` | Steam install | 3 ms |
+| `doctor` | Steam install, first run: two GitHub requests at once | 0.38 s |
+| `doctor` | Source checkout, first run: adds GitHub's comparison, about 1 MB | 1.2 s |
+| `doctor` | Cached | 2 ms |
 | `./build.sh` | | 0.9 s |
 | `./build.sh test` | | 2 ms to run |
