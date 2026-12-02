@@ -10,11 +10,12 @@ toolgun: no s&box install found
 Install s&box from Steam, or name the folder holding sbox or sbox.exe with --engine or FACEPUNCH_ENGINE.
 ```
 
-Each line is a place toolgun looked and why it is not an install (see
-[Engine](Engine)). `FACEPUNCH_ENGINE` must name the folder holding `sbox` or
-`sbox.exe`, such as `sbox-public/game` for a source build, not the repository
-root. A Steam install toolgun does not find is in a library missing from
-`libraryfolders.vdf`; pass its `steamapps/common/sbox` with `--engine`.
+Each line is a place toolgun looked and why it is not an install, after the
+search also came up empty (see [Engine](Engine)). `FACEPUNCH_ENGINE` must name
+the folder holding `sbox` or `sbox.exe`, such as `sbox-public/game` for a
+source build, not the repository root. For an install deeper than the search
+goes, start it and run `toolgun engine --choose`: a running s&box is found and
+the choice is saved. Or pass it with `--engine` on each run.
 
 ## No .sbproj
 
@@ -40,3 +41,8 @@ it. Change it to `facepunch.sandbox`.
 A template folder needs `$ident.sbproj` with a `Metadata.ProjectTemplate`
 object, and the file must be valid JSON. Others are left out, as in the
 launcher.
+
+## The wrong install is used
+
+Run `toolgun engine --choose` to pick again; the answer replaces the saved
+one. `--engine DIR` uses another install for one run.
