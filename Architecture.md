@@ -17,8 +17,8 @@ tests/
 | Layer | Depends on | Holds |
 |---|---|---|
 | `domain` | `jsondoc`, `keyvalues` | `Project`, `Project_Settings`, `Package_Ident`, `check_config`, `Template`, `Engine`, `Engine_Version`, `Steam_App`, `Upstream`, `Report` and `report_problems`. Nothing here reads the disk or the environment. |
-| `usecases` | `domain`, `jsondoc`, `keyvalues` | `find_engine`, `find_project`, `load_project`, `list_projects`, `check_project`, `list_templates`, `create_project`, `doctor`, and the ports `File_System`, `Environment`, `System_Probe` and `Http` |
-| `adapters` | `usecases` | `os_services`, the ports on `core:os`, `core:sys/info` and `curl`, with folder listing on `getdents` on Linux |
+| `usecases` | `domain`, `jsondoc`, `keyvalues` | `find_engine`, `find_project`, `load_project`, `list_projects`, `check_project`, `list_templates`, `create_project`, `doctor`, and the ports `File_System`, `Environment`, `Processes`, `System_Probe` and `Http` |
+| `adapters` | `usecases` | `os_services`, the ports on `core:os`, `core:sys/info`, `curl` and the Windows registry, with folder listing on `getdents` on Linux and Wine paths followed to the host |
 | `cli` | all of the above | The composition root: `main` builds the services and each command calls one use case |
 
 Use cases take a `Services` value holding the ports, and return results and
