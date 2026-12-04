@@ -86,6 +86,15 @@ drag its joint in the preview, or select it and press Ctrl+Left / Ctrl+Right
 Give a filename and a folder (**Choose folder…**), then **Save rig**. Files that
 exist are never overwritten. **Show in file manager** and **Copy path** follow.
 
+## 7. See it in s&box
+
+![The rigged character running in the s&box editor](images/rigger-sbox.gif)
+
+The saved model uses the Human Citizen skeleton, so the [Retargeter](Retargeter)
+can put s&box's animations on it. Here the stock Human's run was retargeted onto
+the saved VMDL (**Add to existing VMDL**, then **Convert**), and the rigged model
+plays it in the s&box editor: no stand-in, the run is on the character itself.
+
 ## The preview
 
 **Front**, **Side** and **Orbit** turn the view; drag empty space or press the
@@ -105,7 +114,7 @@ Michelle.glb
   Human Citizen Female (Complete), 16,558 vertices, No problems found
   left hand: 5 fingers
   right hand: 5 fingers
-  94 bones, 73 deforming
+  96 bones, 73 deforming
 Saved 1 file in …
 ```
 

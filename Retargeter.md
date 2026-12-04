@@ -28,6 +28,7 @@ names its bones, here Mixamo.
 
 Ticked clips are converted; the selected one plays in the preview. **All** and
 **None** tick or clear every clip; a file with many clips gets a filter box.
+**Edit…** opens a clip in the [clip editor](#edit-a-clip).
 
 ## 3. Choose the target
 
@@ -68,32 +69,44 @@ shows one rig, **Source** or **Target**. Drag to orbit, scroll to zoom, or pick
 **Front**, **Side** or **Orbit**. Under the preview: **Play**, the timeline,
 the speed (0.25× to 2×) and **◀ Frame** / **Frame ▶** (comma and period).
 
+![Skin contact on the target](images/retarget-skin.png)
+
+**Skin contact** shows the target's skin pressed in where it touches itself, as
+soft tissue would be. It changes the preview only; nothing of it is exported.
+
 ## 6. Adjust, if needed
 
 Every change shows in the Target preview at once.
 
-### Trim and cut
+### Edit a clip
 
-![Trimming a clip](images/retarget-trim.gif)
+![The clip editor](images/retarget-editor.gif)
 
-**Trim…**, then drag over frames on the timeline (or Shift-drag at any time):
-**K** keeps only them, **Delete** cuts them out. The Output panel has the same
-as **Keep frames** and **Cut frames** with typed frame numbers, and **Undo**,
-**Redo** and **Restore**.
+**Edit…** beside a clip, or **Edit clip…** (E) under the preview, opens the clip
+editor: a preview of its own (**Source** or **Target**) and a timeline of every
+frame.
 
-### Split one clip into several
+- **Cut** frames: drag on the timeline to select them, then **Cut frames**
+  (Delete). **Keep frames** (K) keeps only the selection, **Restore frames** (R)
+  brings cut frames back.
+- **Trim** the ends: **In** and **Out**, **Set in** / **Set out** (I and O at the
+  playhead), or drag the brackets at the ends.
+- **Split** it into clips: **Add marker** (M) at the frame shown; each piece
+  becomes a clip, named in the list on the right.
+- **Undo**, **Redo** and **Restore all** (Ctrl+Z, Ctrl+Y, Ctrl+R). **Zoom in**,
+  **Zoom out** and **Fit** (+, −, 0) for long clips.
 
-![Splitting a clip at markers](images/retarget-split.gif)
-
-On the **Clips** tab, **Marker at frame N** (or **M** on the timeline) cuts the
-clip there; each piece becomes a clip with the name you give it.
+**Apply edits** (Enter) hands them to the clip list, the preview and Convert;
+**Cancel** (Esc) drops them. The clip list then shows the frames kept and the
+clips a split makes.
 
 ### Mirror
 
 ![Mirroring a clip](images/retarget-mirror.gif)
 
-**Mirror** swaps left and right, root motion and footsteps included, and writes
-`<clip>_mirror` beside the clip. To mirror every clip, use the Export tab.
+**Mirror**, under Output, swaps left and right, root motion and footsteps
+included, and writes `<clip>_mirror` beside the clip. To mirror every clip, use
+the Export tab.
 
 ### The Clips tab
 
@@ -128,9 +141,10 @@ are.
 |---|---|
 | 1 · Baseline | Copies the motion through the mapping. **Reference pose** (Auto, T, A, own rests), **Twist bones**, **Root motion scale**, **In place**, and the **proportion trick**, which keeps the target's own shoulder slope, neck, head and foot angles (**Natural parts**) |
 | 1b · Limb reach | Solves the legs and arms as the Toyxyz Blender Retargeter does: hips travel by leg length, feet and hands follow the source's path |
+| 1c · Egocentric arm mapping | Keeps where the hands and elbows are relative to the body (on the hips, crossed, on the chest) when the target is built differently. Off by default |
 | 2 · Foot contacts | Finds where feet are planted and pins them, so they don't slide or sink. Also writes footstep events |
 | 3-4 · Sphere proxies and contact terms | Keeps hands and limbs where they touch the body |
-| 5 · Penetration pass | Pushes limbs out of the body |
+| 5 · Penetration pass | Pushes limbs out of the body. On the command line, `--penetration guard` uses a smoother solve on the target's skin instead: much smoother motion, but some limbs stay partly inside the body; `legacy` (the default) is the window's |
 | 6 · Patch matching | For bodies that differ (a human onto a dog): rebuilds the motion from the target's own clips |
 | Final check | Counts frames where a limb goes through the body |
 
@@ -155,7 +169,8 @@ Under **Output**:
 **Convert** (Ctrl+Enter) writes the clips, then reads the model back to check
 it. Each clip gets footstep events where the feet come down, loops when it
 should, and its root motion extracted when it travels. **Last convert**, on the
-Clips tab, sums up the convert.
+Clips tab, grades each clip: foot slide, ground, self-penetration, joint pops,
+bone length and loop seam, green for good, amber for fair, red for poor.
 
 **Export new VMDL** writes the source itself as an s&box model (its mesh,
 materials, textures, skeleton and the picked clips), without retargeting.
@@ -187,6 +202,45 @@ keeps its own motion with **Onto itself**. **Retarget both** previews them;
 **Write both** writes a new VMDL of each target, or adds the clips to the
 targets.
 
+## Smart Port
+
+![Smart Port](images/retarget-smartport.gif)
+
+Smart Port gives your character a whole animation setup from another model, such
+as the Citizen's: not one clip, but every animation, the animation graph, events,
+attachments and IK targets, so the character moves like the source in game. It
+makes a new model and changes neither of the two.
+
+**Smart Port…**, at the top of the Retargeter, opens it:
+
+- **Source**: the model with the animations, such as the Citizen's
+  `citizen.vmdl`. It is read from its compiled files.
+- **Target**: your character, as its editable `.vmdl` in a project's Assets.
+- **Use the source's setup**: the new model has the source's animations, graph
+  and rig settings, and the target's mesh, materials and collision. On the same
+  skeleton the clips are copied; on another humanoid they are retargeted.
+- **Keep the target's setup, add the source's clips**: the target keeps its own
+  animations and graph; the source's clips are retargeted and added, played
+  through a new graph parameter, `hr_smartport_clip` (0 plays the target's own).
+  The source graph's logic is not merged.
+- **Folder** and **Model name**: the new model goes in that folder of the
+  target's Assets, with its files in `NAME_smart_port` beside it.
+
+![The ported Soldier in s&box](images/retarget-smartport-sbox.gif)
+
+Limits: the source needs an AnimGraph1 graph (`.vanmgrph`); AnimGraph2 (`.ag`)
+sources and targets are not ported. The target needs its editable `.vmdl`, and
+its only model modifier may be a scale.
+
+```console
+$ toolgun retarget smart-port --source models/citizen/citizen.vmdl --target Assets/models/soldier/soldier.vmdl --mode setup --to models/smart_port --name soldier_ported
+```
+
+`--mode add` adds the clips instead; `--keep` keeps the target's own entries of
+lists such as `GameDataList` or `BoneMarkupList`; `--role ROLE=BONE` names bones
+for humanoid roles the mapping misses; `--graph` picks the source graph;
+`--root DIR` adds folders to look assets up in.
+
 ## Command line
 
 Every step above has a command. `FILE:CLIP` picks clips; flags not given keep
@@ -207,13 +261,15 @@ the defaults the window shows.
 | `toolgun retarget append VMDL --clip FILE[:CLIP]` | Adds one clip to a model, without retargeting |
 | `toolgun retarget mirror VMDL_OR_FILE --clip NAME --to NEW.vmdl` | Writes a clip's mirror |
 | `toolgun retarget duo --a SRC --a-target VMDL --b SRC --b-target VMDL --to DIR` | Two characters |
+| `toolgun retarget smart-port --source MODEL --target VMDL --to DIR --name NAME` | [Smart Port](#smart-port) |
 
 The window's options as `convert` flags:
 
 | Window | Flag |
 |---|---|
 | Preset (source, target) | `--preset NAME`, `--target-preset NAME` |
-| Steps to run | `--passes baseline,contacts,proxies,penetration,check` |
+| Steps to run | `--passes baseline,reach,egocentric,contacts,proxies,penetration,check` |
+| Penetration pass method | `--penetration legacy\|guard` (command line only) |
 | Limb reach | `--reach` (and `--reach-strength`, `--foot-reach`, `--hand-reach`, …) |
 | Patch matching | `--mode auto\|patch`, `--examples`, `--pair`, `--unpair` |
 | Reference pose | `--reference auto\|t\|a\|rest` |
@@ -240,9 +296,18 @@ $ toolgun retarget convert Soldier.glb:Run --target …/citizen_human/human.vmdl
 source   Soldier.glb (mixamo)
 target   …/citizen_human/human.vmdl (sbox_human)
 verdict  compatible
-retarget Run: 22 frames in 274.48 ms (80 frames/s)
+retarget Run: 22 frames in 254.98 ms (86 frames/s)
          aligned to A pose, proportion trick: on (shoulders, neck, head, feet), root x34.616; …
          check: 0 of 22 frames penetrated, 0 now (worst 0.0 cm, now 0.0 cm)
+…
+  clip   Run ← Run, retargeted in 255.0 ms
+         run N, 3.97 m/s; 22 frames at 30 fps; root motion kept, looped (seam 0.7° → 0.0°)
+         Foot slide        good  0.2 mm (worst 0.6, 6 contacts)
+         Ground            good  on or above
+         Self-penetration  good  0 of 22 frames (body 0, limbs 0)
+         Joint jumps       poor  30.7° (ball_L), 12 frames over
+         Bone length       good  0.00% (finger_index_2_L)
+         Loop seam         good  0.00°, 0.0 mm
 …
 wrote Assets/animations/soldier_run.vmdl
 clip     Run, 22 frames at 30 fps, loops, 2 footsteps
