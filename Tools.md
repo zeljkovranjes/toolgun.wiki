@@ -7,6 +7,7 @@ its own and each with a command.
 |---|---|---|
 | [Retargeter](Retargeter) | Moves animations from FBX, glTF, BVH, VMDL and other rigs onto an s&box armature, humans and animals alike | `toolgun retarget` |
 | [Rigger](Rigger) | Turns an unrigged humanoid mesh (FBX, OBJ, glTF or GLB) into a rigged, skinned s&box character | `toolgun rig` |
+| [Arm Retargeter](Arm-Retargeter) | Moves first-person hand and arm animations, weapons and their graphs onto your FPS arms | `toolgun arm` |
 
 ![The Tools screen](images/tools-screen.png)
 
@@ -14,5 +15,5 @@ In the [GUI](GUI), **Tools** lists them: tick the ones you use, and they show in
 the sidebar under Tools too. **Open** (or the sidebar entry) opens a tool's
 window, or brings it to the front when it is open. Ctrl+W closes it.
 
-Both write s&box models into a project's Assets folder, ready for the editor:
+All three write s&box models into a project's Assets folder, ready for the editor:
 make a project first, as [New projects](New-Projects) says.
