@@ -25,7 +25,8 @@ $ toolgun project check ~/MyGame
 8. [Hook](Hook): a faster, lighter editor, changed in memory only.
 9. [macOS](macOS): the s&box editor on a Mac.
 10. [GUI](GUI): all of the above in a window.
-11. [Troubleshooting](Troubleshooting): when something does not run.
+11. [Tools](Tools): the [Retargeter](Retargeter) for animations and the [Rigger](Rigger) for characters.
+12. [Troubleshooting](Troubleshooting): when something does not run.
 
 Every command exits with 0 when it worked, 1 when it failed or a checked
 project has an error, and 2 for a bad command line.

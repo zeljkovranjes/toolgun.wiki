@@ -15,6 +15,12 @@
 - [GUI](GUI)
 - [Hook](Hook)
 
+**Tools**
+
+- [Tools](Tools)
+- [Retargeter](Retargeter)
+- [Rigger](Rigger)
+
 **Reference**
 
 - [Troubleshooting](Troubleshooting)

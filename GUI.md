@@ -21,6 +21,7 @@ $ build/toolgun-gui
 | New project | Template, title and folder, the path that will be made, and why **Create project** is not ready yet |
 | Doctor | Problems first with what to do about each and a **Fix** for those toolgun can put right, then the report; **Copy report** and **Copy as JSON** copy what `toolgun doctor` and `toolgun doctor --json` print |
 | Install | Every install found, the one in use, **Choose folder…** for one toolgun did not find, **Update…**, and the [hook](Hook) with **Turn on**/**Turn off** |
+| Tools | The [Retargeter](Retargeter) and the [Rigger](Rigger), each ticked on or off and opened in a window of its own; the ones that are on also show in the sidebar |
 
 With no s&box found, Home and Install show **s&box isn't set up** with the
 choices for the system; picking one opens the setup window: its steps, a live
