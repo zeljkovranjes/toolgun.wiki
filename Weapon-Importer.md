@@ -1,0 +1,187 @@
+# Weapon Importer
+
+The Weapon Importer turns a weapon file into a weapon s&box can use: a textured
+world model with its clips and an action graph, a first-person viewmodel when the
+file has its own arms, and prefabs of the Citizen or the Human holding it.
+
+```console
+$ toolgun weapon ~/Downloads/remington/remington.fbx --project ~/MyGame
+```
+
+Open it from **Tools** in the toolgun window, or **Weapon Importer** under Tools
+in the sidebar. Below, the Simple Weapon Base (SWB) colt, remington and SCAR go
+onto the Citizen.
+
+## What it reads
+
+- **FBX, GLB or glTF**, with or without the file's own first-person arms and
+  clips. Arms are found and kept out of the weapon; their clips become the
+  viewmodel's.
+- **Choose another…** (Ctrl+O), or drop the file on the window. A re-import
+  of the same file keeps what you changed: it is saved next to the output as
+  `<name>.weapon.json`.
+
+It works out the weapon's type (pistol, revolver, rifle, shotgun, …), its length
+and scale (a file in centimetres or metres is scaled to inches), its forward and
+up, the muzzle and the ejection port, moving parts (slide, bolt, pump, magazine,
+cylinder), and which clip is idle, fire, reload, draw and so on.
+
+## 1. Weapon
+
+![The Weapon page and placing the first-person camera](images/weapon-eye.gif)
+
+The **Weapon** page shows what was found and lets you correct it:
+
+- **Character**: the Citizen or the Human. The grip is fitted to that
+  character's hands.
+- **Type** and **Holdtype**: **Automatic** shows the guess and how sure it is;
+  pick another to override it.
+- **Name**: the folder and file names in your project.
+
+The preview on the right has **First person** and **Third person**.
+
+### Placing the first-person camera
+
+In **First person** the preview shows the 16:9 screen the viewmodel is baked
+for. The eye is picked automatically: the file's own camera when it sees the
+hands, otherwise a place above the shoulders, then moved so the weapon sits in
+the lower right with the hands in view. The line next to the eye says which
+and how far it was moved.
+
+To place it yourself, type the **Eye** position (inches, X forward, Y left,
+Z up) and angles, or drag in the preview: a drag turns the eye, Shift+drag
+moves it, the wheel moves it forward. **FOV** is the field of view across the
+screen. **Reset to automatic** goes back to the automatic eye. The GIF above
+lowers the eye's Z step by step (outlined in red).
+
+## 2. Grip
+
+![Turning the weapon in the hand](images/weapon-grip.gif)
+
+The **Grip** page fits the weapon into the character's hands: the firing hand
+on the grip with the index finger on the trigger, the support hand on the
+fore-end or the pump. The summary at the top says how many fingers touch and
+how far each wrist bends.
+
+**Drag** picks what a drag in the third-person preview does:
+
+| Drag | |
+|---|---|
+| Moves a hand | Arrows on each hand: red forward, green to the side, blue up. The hand is fitted again where you let go. |
+| Moves the weapon | Arrows on the weapon: it moves in the firing hand, and both hands follow. |
+| Turns the weapon | Rings on the weapon: it turns in the firing hand. |
+
+**Weapon in the hand** holds the same move as numbers: X, Y, Z in inches and
+pitch, yaw, roll in degrees. Typing a value, dragging, or **Reset weapon to
+automatic** reseats the weapon at once. The GIF above turns the remington's
+yaw from 0 to 20 degrees (outlined in red: the **Turns the weapon** switch and
+the Yaw field).
+
+- **Support hand on the weapon**: off for one-handed weapons.
+- **Index finger on the trigger**: off to rest it along the frame.
+- **Reset grips to automatic**: undoes every hand you moved.
+
+**Play** plays the clips in third person with the weapon's parts moving in the
+hands; **Next clip** steps through them.
+
+## 3. Animations
+
+![The Animations page](images/weapon-animations.png)
+
+**Actions** lists the clip each action plays (idle, fire, reload, holster,
+sprint, walk, and a shotgun's reload start, insert and end), as found from the
+clip names. **Clips in the file** lists every clip with its length; **Play**
+plays one in the first-person preview.
+
+In third person the character's own holdtype animations play the actions; the
+support hand follows the weapon through planned contacts (it lets go during a
+reload and takes the weapon again at its end).
+
+## 4. Materials
+
+The **Materials** page lists each material with its colour texture (a warning
+when none was found). Each becomes a `.vmat` beside the model with its
+textures copied in. **Texture sets found** says how a material that links no
+texture got one: the set named like it, or the file's own.
+
+## 5. Export
+
+![The Export page](images/weapon-export.png)
+
+Choose the project, and the folder under its `Assets` (by default
+`weapons/<name>`), then **Bake** (Ctrl+Enter).
+
+## What it writes
+
+In `Assets/weapons/<name>/`:
+
+| File | |
+|---|---|
+| `<name>.vmdl` | The world model: the weapon body as the root, its moving parts as bones, every clip, and `muzzle`, `eject`, `hand_r` and `hand_l` attachments (where each hand grips, the same for both characters) |
+| `<name>.vanmgrph` | The world model's action graph |
+| `<name>_fp.vmdl`, `<name>_fp.vanmgrph` | The first-person viewmodel: the file's arms and weapon with their clips (only when the file has arms) |
+| `materials/*.vmat` | The materials, with their textures |
+| `<name>.prefab` | The weapon on its own |
+| `<name>_citizen.prefab`, `<name>_human.prefab` | The character holding the weapon |
+| `<name>_fp.prefab` | The viewmodel, placed for the baked eye |
+| `<name>.weapon.json` | Everything you set, for the next import |
+
+## Using it in your game
+
+**Third person.** Use `<name>_citizen.prefab` (or `_human`). It sets `holdtype`
+on the character's CitizenAnimationHelper, puts the weapon in the right hand,
+and points the left hand's IK at the weapon. When you moved the weapon in the
+hand, the right hand also follows it by IK.
+
+![The SCAR on the Citizen in s&box: idle, fire and reload](images/weapon-sbox-scar-third.gif)
+
+![The remington on the Citizen in s&box: pump, fire and shell-by-shell reload](images/weapon-sbox-remington-third.gif)
+
+![The SCAR on the Human in s&box](images/weapon-sbox-scar-human-third.gif)
+
+**First person.** Put `<name>_fp.prefab` under your camera. Its origin is the
+eye it was baked for.
+
+![The SCAR in first person in s&box](images/weapon-sbox-scar-first.gif)
+
+![The remington in first person in s&box](images/weapon-sbox-remington-first.gif)
+
+**The graph.** Your code drives both graphs with the same parameters:
+
+| Parameter | |
+|---|---|
+| `b_attack`, `b_attack_dry`, `b_attack2` | Fire, fire when empty, the secondary attack |
+| `b_reload` | Reload; keep it on for a shell-by-shell reload and turn it off to end it |
+| `b_empty` | The weapon is empty (the empty reload and idle) |
+| `b_deploy`, `b_deploy_skip`, `b_holster` | Draw, draw without the animation, holster |
+| `b_pump` | Work the pump or bolt |
+| `b_inspect`, `b_melee`, `b_block`, `b_use`, `b_throw` | The other actions, when the file has them |
+| `b_sprint`, `b_jump`, `b_firemode` | Sprint, jump, change the fire mode |
+| `ironsights` | 1 to aim down the sights |
+| `attack_variant` | Which fire clip plays, when there are several |
+| `speed_deploy`, `speed_reload`, `speed_ironsights` | Playback speeds |
+
+## The command line
+
+```text
+toolgun weapon FILE [--project DIR] [--character citizen|human] [--type TYPE] [--hold N]
+                    [--name NAME] [--setup FILE.weapon.json] [--folder DIR]
+                    [--eye X,Y,Z] [--eye-angles P,Y,R] [--fov DEG] [--eye-auto]
+                    [--offset X,Y,Z] [--offset-angles P,Y,R] [--hand-r X,Y,Z] [--hand-l X,Y,Z] [--grip-auto]
+                    [--dry-run] [--json] [--timing]
+```
+
+Without `--project` it reads and analyses the file and prints what it found.
+`--eye`, `--offset` and `--hand-r`/`--hand-l` do what the window's fields do,
+in the weapon's space (inches, X forward, Y left, Z up; angles in degrees);
+`--eye-auto` and `--grip-auto` go back to the automatic ones. `--setup` reads a
+saved `.weapon.json`. `--dry-run` bakes without writing.
+
+## Limits
+
+- No runtime components come with it: shooting, ammo and shell counting are
+  your game's code, which sets the graph parameters above.
+- A file without an idle clip rests on its fire clip in first person.
+- During a reload the character's own animation moves the hands: the Human's
+  rifle reload passes the weapon to the left hand, and a shell carried by the
+  file's own hand stays in the weapon instead of floating beside the character.

@@ -21,6 +21,7 @@
 - [Retargeter](Retargeter)
 - [Rigger](Rigger)
 - [Arm Retargeter](Arm-Retargeter)
+- [Weapon Importer](Weapon-Importer)
 
 **Reference**
 

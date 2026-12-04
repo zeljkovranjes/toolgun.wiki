@@ -8,6 +8,7 @@ its own and each with a command.
 | [Retargeter](Retargeter) | Moves animations from FBX, glTF, BVH, VMDL and other rigs onto an s&box armature, humans and animals alike | `toolgun retarget` |
 | [Rigger](Rigger) | Turns an unrigged humanoid mesh (FBX, OBJ, glTF or GLB) into a rigged, skinned s&box character | `toolgun rig` |
 | [Arm Retargeter](Arm-Retargeter) | Moves first-person hand and arm animations, weapons and their graphs onto your FPS arms | `toolgun arm` |
+| [Weapon Importer](Weapon-Importer) | Turns a weapon file into an s&box world model, viewmodel and prefabs of the Citizen or the Human holding it | `toolgun weapon` |
 
 ![The Tools screen](images/tools-screen.png)
 
