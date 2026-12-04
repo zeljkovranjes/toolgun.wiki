@@ -22,6 +22,7 @@
 - [Rigger](Rigger)
 - [Arm Retargeter](Arm-Retargeter)
 - [Weapon Importer](Weapon-Importer)
+- [Ragdoll and hitboxes](Ragdoll-and-hitboxes)
 
 **Reference**
 

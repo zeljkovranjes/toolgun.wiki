@@ -9,6 +9,7 @@ its own and each with a command.
 | [Rigger](Rigger) | Turns an unrigged humanoid mesh (FBX, OBJ, glTF or GLB) into a rigged, skinned s&box character | `toolgun rig` |
 | [Arm Retargeter](Arm-Retargeter) | Moves first-person hand and arm animations, weapons and their graphs onto your FPS arms | `toolgun arm` |
 | [Weapon Importer](Weapon-Importer) | Turns a weapon file into an s&box world model, viewmodel and prefabs of the Citizen or the Human holding it | `toolgun weapon` |
+| [Ragdoll and hitboxes](Ragdoll-and-hitboxes) | Fits physics bodies, joints and hitboxes to any rigged character, humans and animals alike | `toolgun ragdoll` |
 
 ![The Tools screen](images/tools-screen.png)
 
@@ -16,5 +17,5 @@ In the [GUI](GUI), **Tools** lists them: tick the ones you use, and they show in
 the sidebar under Tools too. **Open** (or the sidebar entry) opens a tool's
 window, or brings it to the front when it is open. Ctrl+W closes it.
 
-All three write s&box models into a project's Assets folder, ready for the editor:
+All four write s&box models into a project's Assets folder, ready for the editor:
 make a project first, as [New projects](New-Projects) says.

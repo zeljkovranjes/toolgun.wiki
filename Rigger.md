@@ -86,6 +86,15 @@ drag its joint in the preview, or select it and press Ctrl+Left / Ctrl+Right
 Give a filename and a folder (**Choose folder…**), then **Save rig**. Files that
 exist are never overwritten. **Show in file manager** and **Copy path** follow.
 
+![Ragdoll and hitboxes in the Save step](images/rigger-ragdoll.png)
+
+**Ragdoll and hitboxes**, on by default, gives a saved VMDL physics bodies,
+joints and hitboxes, fitted to the rigged mesh as the
+[Ragdoll and hitboxes](Ragdoll-and-hitboxes) tool fits them. The Save report
+says what was added ("Ragdoll in michelle.vmdl: 16 bodies, 15 joints, 18
+hitboxes, 72.3 kg"). Untick it for a model without them; the other formats
+never get them.
+
 ## 7. See it in s&box
 
 ![The rigged character running in the s&box editor](images/rigger-sbox.gif)
@@ -126,6 +135,7 @@ Saved 1 file in …
 | A point you moved | `--point ROLE=X,Y,Z` (repeat it) |
 | Refine with the hand model | `--hand-prior` |
 | Formats, filename, folder | `--to FILE.vmdl`, `--to FILE.fbx`, … (repeat it) |
+| Ragdoll and hitboxes | On by default for a `.vmdl`; `--no-ragdoll` leaves them out (`--ragdoll` says it explicitly) |
 | — | `--pose auto\|t\|a1\|a2\|relaxed` the pose the mesh stands in; `--json` landmarks, bones and checks as JSON; `--timing` |
 
 It exits with 0 when the rig passed its checks, and 1 when it didn't; nothing is
