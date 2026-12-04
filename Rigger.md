@@ -136,7 +136,7 @@ Saved 1 file in …
 | Refine with the hand model | `--hand-prior` |
 | Formats, filename, folder | `--to FILE.vmdl`, `--to FILE.fbx`, … (repeat it) |
 | Ragdoll and hitboxes | On by default for a `.vmdl`; `--no-ragdoll` leaves them out (`--ragdoll` says it explicitly) |
-| — | `--pose auto\|t\|a1\|a2\|relaxed` the pose the mesh stands in; `--json` landmarks, bones and checks as JSON; `--timing` |
+| Other | `--pose auto\|t\|a1\|a2\|relaxed` the pose the mesh stands in; `--json` landmarks, bones and checks as JSON; `--timing` |
 
 It exits with 0 when the rig passed its checks, and 1 when it didn't; nothing is
 saved then.
