@@ -20,7 +20,7 @@ uninstall toolgun, turn the hook off first.
 
 | | |
 |---|---|
-| Opening a project | Project, editor and library code is compiled once and loaded from a cache while it is unchanged; game mounts (Half-Life 2 and the rest) load beside the project instead of before it; garbage collection runs on several threads (half your processors), so the start pauses 1.4 s for it instead of 5 |
+| Opening a project | Project, editor and library code is compiled once and loaded from a cache while it is unchanged; game mounts (Half-Life 2 and the rest) load beside the project instead of before it; garbage collection runs on several threads (half your processors), so the start pauses 1.4 s for it instead of 5; on Linux, the engine's checks for files that don't exist are answered from folder listings |
 | Compiling | Compiled assets and shaders are kept in a cache and restored when nothing changed |
 | Memory | Less of it: the compiler doesn't run for cached code, and memory left over from loading is given back before the editor window shows |
 | macOS | What s&box needs to run under Wine; see [macOS](macOS) |
@@ -55,7 +55,17 @@ The native Linux build of `sbox-public`, same project:
 A project on a slow drive costs far more than any of this: on Linux, an NTFS
 drive mounted with ntfs-3g added about 45 s to every launch under Proton.
 `toolgun doctor` finds it and `toolgun doctor --fix` switches it to the kernel's
-ntfs3 driver, or `toolgun project move` moves the project to a fast drive.
+ntfs3 driver, or `toolgun project move` moves the project to a fast drive. Left
+on ntfs-3g, the hook takes part of the cost back by answering the engine's
+checks for missing files itself:
+
+| | Without | With |
+|---|---:|---:|
+| Proton, project on NTFS through ntfs-3g | 120.8 s | 89.6 s (−26%) |
+| Native build, s&box itself on NTFS through ntfs-3g | 43.2 s | 34.6 s (−20%) |
+
+On a fast drive it makes no measurable difference. The Proton row comes from a
+second machine whose NTFS drive is an image file, slower than a real disk.
 
 ## When something goes wrong
 
