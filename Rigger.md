@@ -86,15 +86,6 @@ drag its joint in the preview, or select it and press Ctrl+Left / Ctrl+Right
 Give a filename and a folder (**Choose folder…**), then **Save rig**. Files that
 exist are never overwritten. **Show in file manager** and **Copy path** follow.
 
-## 7. See it in s&box
-
-![The rigged character running in the s&box editor](images/rigger-sbox.gif)
-
-The character's skeleton is the Human Citizen's, so s&box animates it like one.
-Here the saved `michelle.vmdl` is on a **Model Renderer (skinned)** whose
-**Bone Merge Target** is an s&box Human playing the stock run (the Human itself
-set to shadows only), the way s&box dresses a Citizen in clothes.
-
 ## The preview
 
 **Front**, **Side** and **Orbit** turn the view; drag empty space or press the
