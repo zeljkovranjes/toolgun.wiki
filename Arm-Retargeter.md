@@ -77,8 +77,8 @@ line.
 - **Weapon** draws the weapon model (**Weapon model…** picks another), **Show
   source** draws the source's hands over yours, **Skeleton only** hides the meshes.
 
-**Play** (Space) and the timeline play the clip. **Looks good — Convert**
-converts that clip alone.
+**Play** (Space) and the timeline play the clip. **Convert** converts that
+clip alone.
 
 ## 5. Options
 
@@ -113,15 +113,18 @@ converts that clip alone.
 
 ## Weapons
 
-For each weapon model among the sources, Convert writes, in a folder beside your
+For each weapon among the sources (a weapon model, or an FBX that holds a gun
+beside the arms it was animated on), Convert writes, in a folder beside your
 arms model (`<model>_weapons/`):
 
 - **A weapon with its own graph**: an owner model whose clips carry the weapon
   and your retargeted arms, and the weapon's graph copied onto it. IK holds each
   hand on its grip as the graph blends between clips.
-- **A weapon without a graph**: a graph is made, with Idle, Fire, Reload, Deploy
-  and Holster. It is AnimGraph2 when the weapon or your arms use AnimGraph2,
-  AnimGraph1 otherwise (`--graph-system ag1|ag2` picks one).
+- **A weapon without a graph**: a graph is made, with Idle, Fire, Reload,
+  ReloadEmpty, Deploy (a clip named Deploy or Draw) and Holster. It is
+  AnimGraph2 when the weapon or your arms use AnimGraph2, AnimGraph1 otherwise
+  (`--graph-system ag1|ag2` picks one). An FBX's gun is written as the
+  weapon's mesh; the FBX's own arms are left out.
 - **A prefab** set up like s&box's own MP5: the weapon model playing the graph,
   and your arms bonemerged onto it.
 
@@ -131,7 +134,28 @@ from your game code: `b_attack`, `b_reload`, `b_empty`, `b_deploy` and
 
 ## 7. See it in s&box
 
-![The converted MP5 firing and reloading in first person](images/arm-sbox.gif)
+Each GIF is the converted prefab playing in s&box: idle, fire, then reload.
+
+**A custom gun on the s&box arms.** The pistol and all its animations are from
+bitkiln's free [PSX Horror FPS Kit
+sampler](https://bitkiln.itch.io/psx-horror-fps-kit-free-sampler), made on that
+kit's own arms (an FBX without a graph). Converted onto the stock Human FPS
+arms, with a generated graph that also plays ReloadEmpty and Holster:
+
+![bitkiln's pistol animations on the s&box Human FPS arms](images/arm-sbox-custom-gun.gif)
+
+**The s&box MP5 on custom arms.** The weapon and its graph are stock; the arms
+are Drillimpact's free [PSX First Person
+Arms](https://drillimpact.itch.io/psx-first-person-arms-free), with their own
+skeleton and proportions, given as an FBX target:
+
+![The s&box MP5 on Drillimpact's PSX arms](images/arm-sbox-custom-arms.gif)
+
+**Both custom.** bitkiln's pistol animations on Drillimpact's arms, in first
+person and from outside, behind the right shoulder:
+
+![bitkiln's pistol on Drillimpact's PSX arms, first person](images/arm-sbox-custom-both.gif)
+![The same, third person](images/arm-sbox-custom-both-third.gif)
 
 ## Limits
 
