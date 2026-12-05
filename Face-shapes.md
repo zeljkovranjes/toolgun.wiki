@@ -119,7 +119,7 @@ from the front and three-quarters.
 
 ![A VRM's expressions on three.js's facecap head in s&box: rest, aa, angry, blink](images/face-sbox-realistic.png)
 
-## Sources and limits
+## Sources
 
 | Source | Shapes | Visemes |
 |---|---|---|
@@ -127,6 +127,8 @@ from the front and three-quarters.
 | VRM 0 and 1 | the expressions (aa, ih, ou, ee, oh, blink, happy ...) through their morph binds | made from aa, ih, ou, ee and oh |
 | The Citizen (`citizen`) | its 36 morphs | its own 15 viseme frames |
 | Any FBX, glTF or DMX with blend shapes | each blend shape, by its name | from shapes named like ARKit's or VRM's |
+
+## Limits
 
 - **Faces made of overlays** cannot be a source. Some anime heads (Unity-chan,
   many MMD models) change expression by moving small eye, brow and mouth meshes
