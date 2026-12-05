@@ -3,10 +3,12 @@
 The Unity importer brings Unity content into an s&box project: a
 `.unitypackage`, a Unity project (or a folder in its Assets), or a built game
 (its `_Data` folder, asset bundles or an Android APK). Models become s&box
-models with their materials, skinning, LODs and collision; prefabs and scenes
-become s&box prefabs and scenes with their transforms, renderers, lights,
-cameras, colliders and rigidbodies; humanoid clips are retargeted onto the
-humanoid models they play on. A whole pack takes seconds.
+models with their materials, textures, skinning, LODs and collision; prefabs
+and scenes become s&box prefabs and scenes with their transforms, renderers,
+lights, cameras, colliders and rigidbodies; terrains become s&box terrains with
+their painted layers; a scene's sky, ambient light and fog come along; humanoid
+clips are retargeted onto the humanoid models they play on. A whole pack takes
+seconds.
 
 ```console
 $ toolgun import unity ~/Downloads/StandardAssets.unitypackage --to ~/MyGame
@@ -39,9 +41,11 @@ materials, textures, animations, audio and the rest.
 - Tick what to import: Ctrl+click or Space chooses a row, Shift+click a range,
   **Select all shown** everything listed. Grey rows (audio, scripts) are listed
   but not imported.
-- The row you click shows on the right: its model turning, its type, size,
-  path and id. A value too long for the panel is shortened; hover it for all
-  of it.
+- The row you click shows on the right: a model turning, a material as a lit
+  ball with its textures, tiling and glow, its type, size, path and id. A value
+  too long for the panel is shortened; hover it for all of it.
+
+![Survival Shooter's materials in the window](images/unity-materials.png)
 
 A prefab brings what it needs: its models, their materials and the clips its
 Animator plays. A scene brings its prefabs and models.
@@ -67,7 +71,9 @@ What becomes what:
 | Model (FBX, a mesh asset) | `.vmdl` with its DMX, in s&box's axes and inches, materials converted by the [Material converter](Material-converter)'s rules, skinning, LOD groups, collision |
 | Prefab | `.prefab` with transforms, Model and Skinned Model Renderers, lights, cameras, box, sphere, capsule and mesh colliders, rigidbodies |
 | Scene | `.scene`, the same components |
-| Material | `.vmat` (Standard, URP Lit and HDRP Lit) |
+| Material | `.vmat` (Standard, URP Lit and HDRP Lit) with its colour, normal, metal, roughness, occlusion and emission maps, tiling and offset; emission as bright as Unity draws it in the project's colour space |
+| Terrain | `.terrain` (heights and painted layers) and a `.tmat` per Terrain Layer, on a Terrain in the scene |
+| Scene's sky, ambient light and fog | an Environment object: s&box's sky tinted as the skybox, an Ambient Light and fog |
 | Clip on a model | a sequence of the model, cut as the model's import settings cut it |
 | Humanoid clip | retargeted through both avatars onto each humanoid model that plays it |
 | Humanoid avatar | a [Retargeter](Retargeter) preset (`unity_<model>`) |
@@ -85,10 +91,33 @@ the window says so before you import.
 
 ## 5. In s&box
 
-The imported third-person sample scene, lit by its own two directional lights
-and seen through its own main camera:
+The Survival Shooter sample (Unity 2021, URP) imported whole: every model
+keeps its colour, normal, metal and occlusion maps, and the glow-in-the-dark
+stars on the wallpaper keep their emission. The room is as dark and blue as in
+Unity, lit by the scene's own lights:
 
-![The CharacterThirdPerson scene in s&box](images/unity-sbox-scene.png)
+![The Survival Shooter scene in s&box](images/unity-sbox-survivalshooter.png)
+
+![Close up: the floor's wood grain and the toys](images/unity-sbox-survivalshooter-close.png)
+
+A Unity terrain ([CustomTerrainShader](https://github.com/Gnarly-Games/CustomTerrainShader),
+80 m square with five Terrain Layers): Unity on the left (its README's
+screenshot; the red is that project's own "danger zone" shader effect, which
+is not part of the terrain), s&box on the right from the same side. The
+heights, the painted layers and their orientation match:
+
+![The terrain in Unity and s&box](images/unity-sbox-terrain.png)
+
+The third-person sample scene, Unity on the left, s&box on the right, seen
+through its own main camera and lit by its own two directional lights. The
+floor's glowing grid comes over, and the sky is s&box's, tinted as Unity's
+procedural skybox:
+
+![The CharacterThirdPerson scene in Unity and s&box](images/unity-sbox-scene.png)
+
+Ethan and the Car are white and grey in Unity too: the Standard Assets pack
+ships only their normal and occlusion maps, not their colour maps, so there is
+no colour to bring over.
 
 The Car prefab, its body, wheels, suspension and mudguards placed as in Unity:
 
@@ -102,6 +131,17 @@ pair) beside the same clip in Blender (right), every frame checked:
 The emote mod's Floss and Dab on its scavenger, in s&box and Blender:
 
 ![Emotes in s&box and Blender](images/unity-sbox-emotes.png)
+
+### What is approximated
+
+- **Sky:** every skybox becomes s&box's own sky, tinted. For Unity's
+  procedural skybox the tint comes from its sky tint, exposure and atmosphere
+  thickness, as that skybox scatters them; a cubemap or six-sided skybox gives
+  its tint and exposure.
+- **Terrain:** s&box blends the two strongest layers at each point, Unity all
+  of them; trees, grass and details are left out.
+- **Custom shaders** (Shader Graph and hand-written) become s&box's standard
+  material with the textures they name.
 
 ## Command line
 
