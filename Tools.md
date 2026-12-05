@@ -10,6 +10,7 @@ its own and each with a command.
 | [Arm Retargeter](Arm-Retargeter) | Moves first-person hand and arm animations, weapons and their graphs onto your FPS arms | `toolgun arm` |
 | [Weapon Importer](Weapon-Importer) | Turns a weapon file into an s&box world model, viewmodel and prefabs of the Citizen or the Human holding it | `toolgun weapon` |
 | [Ragdoll and hitboxes](Ragdoll-and-hitboxes) | Fits physics bodies, joints and hitboxes to any rigged character, humans and animals alike | `toolgun ragdoll` |
+| [LODs and collision](LODs-and-collision) | Makes levels of detail and convex collision for any model, from a quick prop to a million-triangle scan | `toolgun lod` |
 
 ![The Tools screen](images/tools-screen.png)
 
@@ -17,5 +18,5 @@ In the [GUI](GUI), **Tools** lists them: tick the ones you use, and they show in
 the sidebar under Tools too. **Open** (or the sidebar entry) opens a tool's
 window, or brings it to the front when it is open. Ctrl+W closes it.
 
-All four write s&box models into a project's Assets folder, ready for the editor:
+They all write s&box models into a project's Assets folder, ready for the editor:
 make a project first, as [New projects](New-Projects) says.
