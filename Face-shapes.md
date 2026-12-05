@@ -96,7 +96,7 @@ used and `--markers FILE` reads them back after an edit.
 as a morph, the materials and their textures. It never overwrites a file.
 
 The model has viseme frames (`viseme_sil`, `viseme_PP` ... `viseme_U`) for
-`SkinnedModelRenderer` lipsync (s&box does not play them yet; see the limits). They come from the source's
+`SkinnedModelRenderer` lipsync. They come from the source's
 own visemes when it has them (the Citizen), or are made from its mouth shapes
 (ARKit's jawOpen, mouthFunnel, mouthPucker, mouthSmile and the rest; VRM's aa,
 ih, ou, ee and oh).
@@ -127,35 +127,6 @@ from the front and three-quarters.
 | VRM 0 and 1 | the expressions (aa, ih, ou, ee, oh, blink, happy ...) through their morph binds | made from aa, ih, ou, ee and oh |
 | The Citizen (`citizen`) | its 36 morphs | its own 15 viseme frames |
 | Any FBX, glTF or DMX with blend shapes | each blend shape, by its name | from shapes named like ARKit's or VRM's |
-
-## Limits
-
-- **Faces made of overlays** cannot be a source. Some anime heads (Unity-chan,
-  many MMD models) change expression by moving small eye, brow and mouth meshes
-  laid over the face, not the face's skin. Face shapes copies how a face's skin
-  moves, so it refuses them and says which parts the shapes move.
-
-  ![Unity-chan refused](images/face-overlay.png)
-
-- **Closed mouths** open only the chin. A low-poly head whose mouth is painted on
-  closed skin (the Quaternius goblin) has no mouth hole to open: openjaw drops
-  its chin, and its tusks follow the jaw, but the lips stay together.
-
-  ![The goblin's jaw](images/face-goblin.png)
-
-- **Painted eyes** have no lids to close: a blink squashes them shut, which
-  reads well on flat cartoon eyes.
-- **Very different proportions** carry the source's motion, not its size: a
-  short cartoon jaw opens less far than a long human one, as it should, but a
-  head much wider or flatter than the source may need a marker moved.
-- The checks look from the front: triangles squeezed behind the lips are taken
-  as out of sight.
-- **Lipsync does not play yet.** The model's viseme frames are written, but
-  s&box reads no viseme table from them: `Model.Morphs.GetVisemeMorph` gives 0
-  for every viseme on a written model, where the Citizen's give its weights.
-  Drive the mouth shapes with `Morphs` until this is fixed.
-- On a low-poly head (Michelle) the closed lid keeps a shallow crease where the
-  lids meet, and its thin edge triangles stretch, which the shape's check says.
 
 ## Command line
 
