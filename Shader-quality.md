@@ -126,7 +126,7 @@ faster than Low.
 
 ![The Shader Graph rock's tiers](images/shader-tiers-rock_layers.png)
 
-## Honest notes
+## Limits
 
 - **toolgun's own verdict is more cautious than the table above.** It adds up
   every GPU pass whose time changes when the shader is taken away, which in a
@@ -136,7 +136,7 @@ faster than Low.
   than most savings, so it reports "none measurable" for every tier and tunes
   accordingly. The sky's High measured again came out at 1.20 ms in its Sky pass
   against 0.54 ms the first time, in both runs; we have not found why.
-- **BoBiCo's pictures are not a fair comparison.** In its test scene the panels
+- **BoBiCo's pictures can't be compared.** In its test scene the panels
   come out a flat grey at every tier (probably the dirt heightmap, mipmapped
   across the whole floor, averaging to grey), so SSIM is 1.0 and says nothing about how
   parallax looks at each tier. Its times do differ by tier.
