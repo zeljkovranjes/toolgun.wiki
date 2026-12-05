@@ -29,6 +29,7 @@
 - [Godot importer](Godot-importer)
 - [Unreal importer](Unreal-importer)
 - [Asset check](Asset-check)
+- [Face shapes](Face-shapes)
 
 **Reference**
 

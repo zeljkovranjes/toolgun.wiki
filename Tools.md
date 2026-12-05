@@ -16,6 +16,7 @@ its own and each with a command.
 | [Godot importer](Godot-importer) | Brings Godot 3 and 4 projects and exported games into s&box: scenes, prefabs, models with clips, materials, lights and collision | `toolgun import godot` |
 | [Unreal importer](Unreal-importer) | Brings Unreal projects and cooked games into s&box: meshes with their LODs and collision, ragdolls, animations, materials and levels with their decals and terrain | `toolgun import unreal` |
 | [Asset check](Asset-check) | Finds missing, broken, stale, oversized, duplicate and unused assets in a project, fixes them and undoes the fixes | `toolgun check` |
+| [Face shapes](Face-shapes) | Copies facial expressions, visemes and blend shapes from one head onto another and writes it as an s&box model with morphs and lipsync | `toolgun face` |
 
 ![The Tools screen](images/tools-screen.png)
 
