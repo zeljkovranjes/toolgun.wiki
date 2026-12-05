@@ -30,6 +30,7 @@
 - [Unreal importer](Unreal-importer)
 - [Asset check](Asset-check)
 - [Face shapes](Face-shapes)
+- [Shader quality](Shader-quality)
 
 **Reference**
 

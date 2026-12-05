@@ -17,6 +17,7 @@ its own and each with a command.
 | [Unreal importer](Unreal-importer) | Brings Unreal projects and cooked games into s&box: meshes with their LODs and collision, ragdolls, animations, materials and levels with their decals and terrain | `toolgun import unreal` |
 | [Asset check](Asset-check) | Finds missing, broken, stale, oversized, duplicate and unused assets in a project, fixes them and undoes the fixes | `toolgun check` |
 | [Face shapes](Face-shapes) | Copies facial expressions, visemes and blend shapes from one head onto another and writes it as an s&box model with morphs and lipsync | `toolgun face` |
+| [Shader quality](Shader-quality) | Finds what makes a shader or Shader Graph expensive and writes quality tiers that follow the video settings, measured in s&box | `toolgun shader quality` |
 
 ![The Tools screen](images/tools-screen.png)
 
