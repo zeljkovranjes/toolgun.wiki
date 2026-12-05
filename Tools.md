@@ -15,6 +15,7 @@ its own and each with a command.
 | [Unity importer](Unity-importer) | Brings Unity packages, projects and built games into s&box: models, prefabs, scenes, materials and humanoid animations | `toolgun import unity` |
 | [Godot importer](Godot-importer) | Brings Godot 3 and 4 projects and exported games into s&box: scenes, prefabs, models with clips, materials, lights and collision | `toolgun import godot` |
 | [Unreal importer](Unreal-importer) | Brings Unreal projects and cooked games into s&box: meshes with their LODs and collision, ragdolls, animations, materials and levels with their decals and terrain | `toolgun import unreal` |
+| [Asset check](Asset-check) | Finds missing, broken, stale, oversized, duplicate and unused assets in a project, fixes them and undoes the fixes | `toolgun check` |
 
 ![The Tools screen](images/tools-screen.png)
 
