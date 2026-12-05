@@ -24,6 +24,7 @@
 - [Weapon Importer](Weapon-Importer)
 - [Ragdoll and hitboxes](Ragdoll-and-hitboxes)
 - [LODs and collision](LODs-and-collision)
+- [Material converter](Material-converter)
 
 **Reference**
 

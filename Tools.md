@@ -11,6 +11,7 @@ its own and each with a command.
 | [Weapon Importer](Weapon-Importer) | Turns a weapon file into an s&box world model, viewmodel and prefabs of the Citizen or the Human holding it | `toolgun weapon` |
 | [Ragdoll and hitboxes](Ragdoll-and-hitboxes) | Fits physics bodies, joints and hitboxes to any rigged character, humans and animals alike | `toolgun ragdoll` |
 | [LODs and collision](LODs-and-collision) | Makes levels of detail and convex collision for any model, from a quick prop to a million-triangle scan | `toolgun lod` |
+| [Material converter](Material-converter) | Turns the materials of glTF, FBX and OBJ models, Unity and Unreal materials and texture sets into s&box materials, terrain materials and decals | `toolgun material` |
 
 ![The Tools screen](images/tools-screen.png)
 
