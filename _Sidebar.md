@@ -26,6 +26,7 @@
 - [LODs and collision](LODs-and-collision)
 - [Material converter](Material-converter)
 - [Unity importer](Unity-importer)
+- [Godot importer](Godot-importer)
 
 **Reference**
 

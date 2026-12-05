@@ -25,7 +25,7 @@ $ toolgun project check ~/MyGame
 8. [Hook](Hook): a faster, lighter editor, changed in memory only.
 9. [macOS](macOS): the s&box editor on a Mac.
 10. [GUI](GUI): all of the above in a window.
-11. [Tools](Tools): the [Retargeter](Retargeter) for animations, the [Rigger](Rigger) for characters, the [Arm Retargeter](Arm-Retargeter) for first-person arms and weapons, the [Weapon Importer](Weapon-Importer) for weapon models, [Ragdoll and hitboxes](Ragdoll-and-hitboxes) for physics and hit detection, [LODs and collision](LODs-and-collision) for levels of detail and collision shapes, the [Material converter](Material-converter) for the materials of bought and downloaded packs, and the [Unity importer](Unity-importer) for Unity packages, projects and games.
+11. [Tools](Tools): the [Retargeter](Retargeter) for animations, the [Rigger](Rigger) for characters, the [Arm Retargeter](Arm-Retargeter) for first-person arms and weapons, the [Weapon Importer](Weapon-Importer) for weapon models, [Ragdoll and hitboxes](Ragdoll-and-hitboxes) for physics and hit detection, [LODs and collision](LODs-and-collision) for levels of detail and collision shapes, the [Material converter](Material-converter) for the materials of bought and downloaded packs, the [Unity importer](Unity-importer) for Unity packages, projects and games, and the [Godot importer](Godot-importer) for Godot projects and exported games.
 12. [Troubleshooting](Troubleshooting): when something does not run.
 
 Every command exits with 0 when it worked, 1 when it failed or a checked
