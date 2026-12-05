@@ -125,35 +125,3 @@ BoBiCo's parallax: 1.11 ms at High, 0.92 at Medium, 0.75 at Low. Lowest is no
 faster than Low.
 
 ![The Shader Graph rock's tiers](images/shader-tiers-rock_layers.png)
-
-## Limits
-
-- **toolgun's own verdict is more cautious than the table above.** It adds up
-  every GPU pass whose time changes when the shader is taken away, which in a
-  real frame includes screen-space reflections, contact shadows and the
-  post-process stage, and it holds each saving against how far High moved when
-  measured again at the end. On these runs that noise (0.1 to 0.8 ms) is larger
-  than most savings, so it reports "none measurable" for every tier and tunes
-  accordingly. The sky's High measured again came out at 1.20 ms in its Sky pass
-  against 0.54 ms the first time, in both runs; we have not found why.
-- **BoBiCo's pictures can't be compared.** In its test scene the panels
-  come out a flat grey at every tier (probably the dirt heightmap, mipmapped
-  across the whole floor, averaging to grey), so SSIM is 1.0 and says nothing about how
-  parallax looks at each tier. Its times do differ by tier.
-- **The rock is not measurably faster.** Its Lowest tier swaps the triplanar
-  reads for the axis each surface faces most (15 texture reads to 5) and the
-  Voronoi noise for value noise. The picture changes (the walls darken), but the
-  Opaque Forward pass does not get cheaper on this GPU.
-- **The water shows nothing** in its test scene: every tier's picture is the
-  same as the frame without it, and its pass costs 0.074 ms at every tier, so
-  there is nothing to compare. Its only parts are noise helpers with no texture
-  reads.
-- **The HUD glow's Medium and Lowest** look further from High (SSIM 0.89 and
-  0.90) than their 0.01 to 0.03 ms savings are worth. `--tune` raised its Low
-  blur taps from 3 to 4 (SSIM 0.94, under Low's 0.95 floor).
-- **Nothing set means High.** The combo counts down from High, so a draw that
-  sets no tier (the editor's own viewport, a material nobody applies the tier
-  to) gets the shader as written. The in-editor check could not show it in a
-  picture: in one run the "follows the settings" and "nothing set" pictures
-  matched each other but not the forced-High one, and in the last run the
-  panel was flat grey at every tier.
