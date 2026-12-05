@@ -12,6 +12,7 @@ its own and each with a command.
 | [Ragdoll and hitboxes](Ragdoll-and-hitboxes) | Fits physics bodies, joints and hitboxes to any rigged character, humans and animals alike | `toolgun ragdoll` |
 | [LODs and collision](LODs-and-collision) | Makes levels of detail and convex collision for any model, from a quick prop to a million-triangle scan | `toolgun lod` |
 | [Material converter](Material-converter) | Turns the materials of glTF, FBX and OBJ models, Unity and Unreal materials and texture sets into s&box materials, terrain materials and decals | `toolgun material` |
+| [Unity importer](Unity-importer) | Brings Unity packages, projects and built games into s&box: models, prefabs, scenes, materials and humanoid animations | `toolgun import unity` |
 
 ![The Tools screen](images/tools-screen.png)
 
