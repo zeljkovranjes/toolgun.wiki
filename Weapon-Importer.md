@@ -145,6 +145,24 @@ weapon is brought in towards the left shoulder, by up to about 8 inches. Where
 it is further away or behind the back, the left hand lets go for a moment; the
 bake's notes say for how many frames.
 
+The weapon is kept clear of the character's head and body. Its head, neck and
+trunk are capsules measured from each character's mesh, and the bake solves
+the grip again in every third frame of the clips the character plays:
+
+- A melee weapon takes the turn in the fist that keeps it at least 2 inches
+  from the head and 1.5 from the neck, and out of the trunk. Its blade comes
+  out of the thumb's side of the fist, leaning towards the fingers as a
+  handle lies across the palm, with its flat against the palm and its edge
+  towards the fingers.
+- Where a swing brings the hands themselves to the face (a bat swing made
+  for a person is too close for the Citizen's big head), the right hand is
+  moved out until the weapon clears it, and the left hand follows it.
+- A firearm is moved the shortest way to the right, forward or down until it
+  clears them, and the hands follow it: the P90's stock rests on the chest in
+  front of the shoulder, and the RPG-7's tube passes beside the jaw.
+
+The bake's notes say how close the weapon comes, and to which part.
+
 The character then gets a model of its own: a copy of its `.vmdl` with these
 clips added, and its graph with the weapon's layer over the upper body. The
 layer plays only while the character holds this weapon's holdtype:
@@ -201,15 +219,15 @@ reload, from the side.
 
 ![A sniper rifle on the Citizen in s&box](images/weapon-sbox-sniper-third.gif)
 
-![The P90 (SMG) on the Citizen in s&box](images/weapon-sbox-p90-third.gif)
+![The P90 (SMG) on the Citizen in s&box, from the side, from in front of the head and from above: its stock rests on the chest in front of the right shoulder](images/weapon-sbox-p90-third.gif)
 
-![A machete on the Citizen in s&box: the stock one-handed melee idle and attacks](images/weapon-sbox-machete-third.gif)
+![A machete on the Citizen in s&box, from the side, from in front of the head and from above: the stock one-handed idle and attacks, the blade forward and up out of the thumb's side of the fist](images/weapon-sbox-machete-third.gif)
 
-![A katana on the Citizen in s&box: the stock two-handed melee idle and attacks](images/weapon-sbox-katana-third.gif)
+![A katana on the Citizen in s&box, from the front, from in front of the head and from above: the stock two-handed idle (the blade forward, clear of the face) and attack](images/weapon-sbox-katana-third.gif)
 
-![A sledgehammer on the Citizen in s&box: a bat swing of another rig, retargeted with --third-person](images/weapon-sbox-batswing-third.gif)
+![A sledgehammer on the Citizen in s&box, from the front, from in front of the head and from above: a bat swing of another rig, retargeted with --third-person, the hands moved out where it would take the head into the face](images/weapon-sbox-batswing-third.gif)
 
-![An RPG-7 on the Citizen in s&box: resting on the right shoulder, fire and reload](images/weapon-sbox-rpg7-third.gif)
+![An RPG-7 on the Citizen in s&box, from the side, from in front of the head and from above: resting on the right shoulder beside the jaw, fire and reload](images/weapon-sbox-rpg7-third.gif)
 
 ![A frag grenade on the Citizen in s&box: the stock throw](images/weapon-sbox-grenade-third.gif)
 
@@ -289,5 +307,17 @@ weapon   grease_gun (SMG, 56%), 31.8 in long, scale 1.288 (size looks right, tim
   one holds (the bake's notes name it). A single swing of your own
   (`--third-person`) is never left out, so its left hand can let go for a
   moment.
+- The head and body are capsules, so the margin is measured from a smoothed
+  head: the RPG-7's tube clears the Citizen's jaw and neck by about 1.7
+  inches, and seen from above it still lines up with the edge of its head.
+- On the Citizen's big head, a swing made for a person needs its hands moved
+  out to keep the weapon clear. The bat swing then lets go of the handle with
+  the left hand for about a third of its frames (it reaches the handle again
+  for the strike), and only the first of the stock two-handed katana swings
+  still holds the handle long enough to play. In the stock two-handed idle the
+  sledgehammer stands upright beside the Citizen's eye, about 2 inches from
+  its head.
+- The P90 stays small in the Citizen's big hands: its stock rests on the chest
+  in front of the shoulder, but the hands cover most of the receiver.
 - Both characters share one weapon model. With **Fit to character**, the size
   fitted to the character baked first stays when the other one is baked.
