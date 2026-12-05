@@ -228,9 +228,8 @@ makes a new model and changes neither of the two.
 
 ![The ported Soldier in s&box](images/retarget-smartport-sbox.gif)
 
-Limits: the source needs an AnimGraph1 graph (`.vanmgrph`); AnimGraph2 (`.ag`)
-sources and targets are not ported. The target needs its editable `.vmdl`, and
-its only model modifier may be a scale.
+The target needs its editable `.vmdl`, and its only model modifier may be a
+scale.
 
 ```console
 $ toolgun retarget smart-port --source models/citizen/citizen.vmdl --target Assets/models/soldier/soldier.vmdl --mode setup --to models/smart_port --name soldier_ported
@@ -239,7 +238,36 @@ $ toolgun retarget smart-port --source models/citizen/citizen.vmdl --target Asse
 `--mode add` adds the clips instead; `--keep` keeps the target's own entries of
 lists such as `GameDataList` or `BoneMarkupList`; `--role ROLE=BONE` names bones
 for humanoid roles the mapping misses; `--graph` picks the source graph;
-`--root DIR` adds folders to look assets up in.
+`--root DIR` adds folders to look assets up in; `--timing` prints how long each
+stage took.
+
+### AnimGraph2
+
+Smart Port reads AnimGraph2 graphs (`.ag`) as well as AnimGraph1 ones. Pick the
+source's `.ag` in **Graph**, or leave it empty to use the one its model names;
+each side shows which graph drives it.
+
+- **Use the source's setup** gives the target its own skeleton (`.skel`, with the
+  source's bone masks), an `.anim` per clip the graph plays, and the source's
+  `.ag` rebased onto them. The new model plays that graph. The Human's graph
+  onto the Citizen writes its 307 clips in a few seconds.
+- **Keep the target's setup, add the source's clips** on an AnimGraph2 target
+  extends its `.ag` with a state machine that plays the added clips, chosen with
+  `hr_smartport_clip` (by clip name; "Existing animations" plays the target's
+  own graph). An AnimGraph2 source's clips are added too.
+- Each clip is read from its `.anim` and the take in its source file when both
+  are there. When the source comes compiled only (a cloud package), its clips are
+  decoded from their `.anim_c` files and its masks from the `.skel_c`. The `.ag`
+  itself must be there as a source file: s&box compiles AnimGraph2 graphs only
+  from their `.ag`. An AnimGraph2 target's own clips must be there as source
+  files for its graph to be extended.
+- A weapon whose model has the same skeleton as the source's (the M4A1's
+  `m4a1.ag` onto a model built from `v_m4a1.fbx`) gets the clips copied as they
+  are, without retargeting.
+
+```console
+$ toolgun retarget smart-port --source models/citizen_human/human.vmdl --graph models/citizen_human/animgraphs/human.ag --target Assets/models/citizen/citizen.vmdl --mode setup --to models/ported --name citizen_ag2
+```
 
 ## Command line
 
