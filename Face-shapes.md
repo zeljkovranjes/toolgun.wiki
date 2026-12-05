@@ -115,9 +115,14 @@ from the front and three-quarters.
 
 ![facecap's shapes on Michelle in s&box: noseSneer, jawOpen, jawForward, jawLeft](images/face-sbox-michelle.png)
 
-![The Citizen's shapes on the Quaternius goblin in s&box](images/face-sbox-goblin.png)
+![The Citizen's shapes on the Quaternius goblin in s&box: rest, openjawL, openjawR, openmouthL, source beside target](images/face-sbox-goblin.png)
 
-![A VRM's expressions on three.js's facecap head in s&box: rest, aa, angry, blink](images/face-sbox-realistic.png)
+![A VRM's expressions on three.js's facecap head in s&box: rest, aa, angry, blink, source beside target](images/face-sbox-realistic.png)
+
+The written visemes drive lip sync in s&box. Here the facecap head speaks a line
+through the engine's own viseme weights:
+
+![Lip sync on the facecap head in s&box](images/face-lipsync.gif)
 
 ## Sources
 
