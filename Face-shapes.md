@@ -54,7 +54,15 @@ How the shapes are carried over:
   onto the target triangles under it by one sparse least-squares solve
   (Sumner and Popovic 2004, "Deformation Transfer for Triangle Meshes"). Its
   matrix is the same for every shape, so it is factored once.
-- **Eyes** turn as the source's eyes do.
+- **Eyes** take what the source's shapes do to its eyes. facecap's eyeLook
+  shapes move only its lids, not its eyeballs, so on Michelle eyeLookUp opens
+  the lids wider and eyeLookDown lowers them, but the irises stay where they are.
+  Gaze (the iris and pupil following a target) is not a shape: it needs eye
+  bones turning round eyeballs, or, on painted eyes such as the Quaternius
+  characters', a texture offset.
+
+  ![facecap's eyeLook shapes on Michelle: the lids move, the irises do not](images/face-look.png)
+
 - **Lids** close the way lids do, not the way the source's skin bends: they turn
   about the line through the eyeball's centre from corner to corner, the upper
   lid down about two thirds of the opening and the lower lid up to meet it, and
