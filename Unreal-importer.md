@@ -103,8 +103,9 @@ house, lit by its sun, lamp and spot light:
 ![StarterMap in s&box](images/unreal-sbox-starter.png)
 
 SimSandbox with its landscape as terrain, lit by its sun. Its grid material
-(`MI_ProcGrid_Red`) places its checks by world position; it is baked over one
-2 m tile that the terrain repeats:
+(`MI_ProcGrid_Red`) places its checks by world position, with matte squares
+and glossy grid lines; it is baked over one 2 m tile that the terrain repeats.
+Far and close:
 
 ![SimSandbox in s&box](images/unreal-sbox-terrain.png)
 
