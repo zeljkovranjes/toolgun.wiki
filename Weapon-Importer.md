@@ -99,6 +99,8 @@ reload and takes the weapon again at its end).
 
 ## 4. Materials
 
+![The Materials page](images/weapon-materials.png)
+
 The **Materials** page lists each material with its colour texture (a warning
 when none was found). Each becomes a `.vmat` beside the model with its
 textures copied in. **Texture sets found** says how a material that links no
