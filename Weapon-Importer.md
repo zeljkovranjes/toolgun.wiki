@@ -17,6 +17,8 @@ onto the Citizen.
 - **FBX, GLB or glTF**, with or without the file's own first-person arms and
   clips. Arms are found and kept out of the weapon; their clips become the
   viewmodel's.
+- **An s&box VMDL** (a viewmodel such as `weapons/mp5/v_mp5.vmdl`): its mesh,
+  materials and sequences are used as they are.
 - **Choose another…** (Ctrl+O), or drop the file on the window. A re-import
   of the same file keeps what you changed: it is saved next to the output as
   `<name>.weapon.json`.
@@ -97,6 +99,24 @@ In third person the character's own holdtype animations play the actions; the
 support hand follows the weapon through planned contacts (it lets go during a
 reload and takes the weapon again at its end).
 
+### Third-person animations
+
+Weapons the Citizen has no holdtype animations for (melee weapons, grenades,
+items) play third-person clips instead:
+
+- **Stock animations**: **Download stock animations** on this page (or
+  `--stock-download`) installs 47 clips into `Assets/weapon_importer/stock`:
+  one- and two-handed melee, fists, throws, dual pistols and item use. The
+  style is picked from the weapon; `--stock-style` overrides it.
+- **Your own clips** (`--third-person FILES`): FBX, glTF, BVH or DMX clips of
+  any humanoid, retargeted onto the character and set as the actions their
+  names say (`Bat_Swing` becomes the attack).
+
+The character then gets a model of its own: a copy of its `.vmdl` with these
+clips added, and its graph with the weapon's layer over the upper body. The
+layer plays only while the character holds this weapon's holdtype:
+`b_attack` attacks (or throws), `b_reload` reloads and `b_deploy` draws.
+
 ## 4. Materials
 
 ![The Materials page](images/weapon-materials.png)
@@ -125,6 +145,8 @@ In `Assets/weapons/<name>/`:
 | `materials/*.vmat` | The materials, with their textures |
 | `<name>.prefab` | The weapon on its own |
 | `<name>_citizen.prefab`, `<name>_human.prefab` | The character holding the weapon |
+| `<name>_citizen_body.vmdl`, `<name>_citizen_body.vanmgrph` (and `_human_`) | The character's own model and graph with the weapon's third-person clips and the hands kept on the weapon |
+| `<name>_citizen_clips.vmdl` (and `_human_`) | Clips given with `--third-person`, retargeted onto the character |
 | `<name>_fp.prefab` | The viewmodel, placed for the baked eye |
 | `<name>.weapon.json` | Everything you set, for the next import |
 
@@ -141,12 +163,29 @@ hand, the right hand also follows it by IK.
 
 ![The SCAR on the Human in s&box](images/weapon-sbox-scar-human-third.gif)
 
+Other types in s&box, each on the Citizen: idle, attack (three times) and
+reload, from the side.
+
+![A sniper rifle on the Citizen in s&box](images/weapon-sbox-sniper-third.gif)
+
+![The P90 (SMG) on the Citizen in s&box](images/weapon-sbox-p90-third.gif)
+
+![A machete on the Citizen in s&box: the stock one-handed melee idle and attacks](images/weapon-sbox-machete-third.gif)
+
+![A katana on the Citizen in s&box: the stock two-handed melee idle and attacks](images/weapon-sbox-katana-third.gif)
+
+![A sledgehammer on the Citizen in s&box: a bat swing of another rig, retargeted with --third-person](images/weapon-sbox-batswing-third.gif)
+
 **First person.** Put `<name>_fp.prefab` under your camera. Its origin is the
 eye it was baked for.
 
 ![The SCAR in first person in s&box](images/weapon-sbox-scar-first.gif)
 
 ![The remington in first person in s&box](images/weapon-sbox-remington-first.gif)
+
+![The colt in first person in s&box: fire and reload](images/weapon-sbox-colt-first.gif)
+
+![The s&box MP5 read from its VMDL, in first person: fire and reload](images/weapon-sbox-mp5-first.gif)
 
 **The graph.** Your code drives both graphs with the same parameters:
 
@@ -170,6 +209,7 @@ toolgun weapon FILE [--project DIR] [--character citizen|human] [--type TYPE] [-
                     [--name NAME] [--setup FILE.weapon.json] [--folder DIR]
                     [--eye X,Y,Z] [--eye-angles P,Y,R] [--fov DEG] [--eye-auto]
                     [--offset X,Y,Z] [--offset-angles P,Y,R] [--hand-r X,Y,Z] [--hand-l X,Y,Z] [--grip-auto]
+                    [--stock-download] [--stock-style STYLE] [--third-person FILES] [--engine DIR]
                     [--dry-run] [--json] [--timing]
 ```
 
@@ -177,7 +217,10 @@ Without `--project` it reads and analyses the file and prints what it found.
 `--eye`, `--offset` and `--hand-r`/`--hand-l` do what the window's fields do,
 in the weapon's space (inches, X forward, Y left, Z up; angles in degrees);
 `--eye-auto` and `--grip-auto` go back to the automatic ones. `--setup` reads a
-saved `.weapon.json`. `--dry-run` bakes without writing.
+saved `.weapon.json`. `--dry-run` bakes without writing. `--stock-download`,
+`--stock-style` and `--third-person` are the third-person animations above
+(files, a folder or a glob, comma separated); `--engine` names the s&box
+install the character's model and graph are copied from.
 
 ## Limits
 
@@ -187,3 +230,6 @@ saved `.weapon.json`. `--dry-run` bakes without writing.
 - During a reload the character's own animation moves the hands: the Human's
   rifle reload passes the weapon to the left hand, and a shell carried by the
   file's own hand stays in the weapon instead of floating beside the character.
+- A launcher plays the Citizen's own RPG holdtype: its attack gesture tips
+  the launcher up, and its reload moves the right hand off the grip.
+- A grenade sits partly inside the stock throw's open hand.
