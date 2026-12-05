@@ -26,7 +26,8 @@ onto the Citizen.
 It works out the weapon's type (pistol, revolver, rifle, shotgun, …), its length
 and scale (a file in centimetres or metres is scaled to inches), its forward and
 up, the muzzle and the ejection port, moving parts (slide, bolt, pump, magazine,
-cylinder), and which clip is idle, fire, reload, draw and so on.
+cylinder), and which clip is idle, fire, reload, draw and so on. The size can be
+set by hand too (see [Size](#size)).
 
 ## 1. Weapon
 
@@ -41,6 +42,31 @@ The **Weapon** page shows what was found and lets you correct it:
 - **Name**: the folder and file names in your project.
 
 The preview on the right has **First person** and **Third person**.
+
+### Size
+
+![The Size row: the Grease Gun set to 1.3 times its size](images/weapon-size.png)
+
+**Size** shows the weapon's length in inches and its scale, with why the
+automatic size was chosen (for example "size looks right", or a unit mix-up
+put right).
+
+- **Length**: type the length in inches; the scale follows.
+- The **slider** sets the scale from half to twice the automatic size.
+- **Auto** goes back to the automatic size.
+- **Real-world size** (the default) gives the weapon a typical length for its
+  type. **Fit to character** grows or shrinks that by how the character's
+  hands compare with a real person's (the Human's): the Citizen's hands are
+  1.29 times bigger, so a real-size weapon looks small in them.
+
+Everything follows the size when the weapon is read again: the hands are
+fitted again, and the grip points, the muzzle and ejection attachments, the
+eye and the hands you placed by hand move with the weapon. The type stays the
+one of the weapon's real size (a Grease Gun made 1.3 times bigger is still an
+SMG). The size is saved in `<name>.weapon.json` (`Scale`, `ScaleManual` and
+`ScaleFit`), apart from the weapon's orientation, so a re-import keeps it.
+
+![The Grease Gun on the Citizen in s&box at its real size (left) and at 1.3 (right)](images/weapon-sbox-greasegun-scale.gif)
 
 ### Placing the first-person camera
 
@@ -112,6 +138,13 @@ items) play third-person clips instead:
   any humanoid, retargeted onto the character and set as the actions their
   names say (`Bat_Swing` becomes the attack).
 
+A two-handed weapon keeps both hands on the handle when it swings. The stock
+two-handed swings let go of it, so the bake holds the left hand on the handle
+wherever the left arm reaches it. Where the handle is just out of reach, the
+weapon is brought in towards the left shoulder, by up to about 8 inches. Where
+it is further away or behind the back, the left hand lets go for a moment; the
+bake's notes say for how many frames.
+
 The character then gets a model of its own: a copy of its `.vmdl` with these
 clips added, and its graph with the weapon's layer over the upper body. The
 layer plays only while the character holds this weapon's holdtype:
@@ -176,6 +209,10 @@ reload, from the side.
 
 ![A sledgehammer on the Citizen in s&box: a bat swing of another rig, retargeted with --third-person](images/weapon-sbox-batswing-third.gif)
 
+![An RPG-7 on the Citizen in s&box: resting on the right shoulder, fire and reload](images/weapon-sbox-rpg7-third.gif)
+
+![A frag grenade on the Citizen in s&box: the stock throw](images/weapon-sbox-grenade-third.gif)
+
 **First person.** Put `<name>_fp.prefab` under your camera. Its origin is the
 eye it was baked for.
 
@@ -209,6 +246,7 @@ toolgun weapon FILE [--project DIR] [--character citizen|human] [--type TYPE] [-
                     [--name NAME] [--setup FILE.weapon.json] [--folder DIR]
                     [--eye X,Y,Z] [--eye-angles P,Y,R] [--fov DEG] [--eye-auto]
                     [--offset X,Y,Z] [--offset-angles P,Y,R] [--hand-r X,Y,Z] [--hand-l X,Y,Z] [--grip-auto]
+                    [--scale N | --length IN | --scale-auto] [--fit real|character]
                     [--stock-download] [--stock-style STYLE] [--third-person FILES] [--engine DIR]
                     [--dry-run] [--json] [--timing]
 ```
@@ -216,11 +254,21 @@ toolgun weapon FILE [--project DIR] [--character citizen|human] [--type TYPE] [-
 Without `--project` it reads and analyses the file and prints what it found.
 `--eye`, `--offset` and `--hand-r`/`--hand-l` do what the window's fields do,
 in the weapon's space (inches, X forward, Y left, Z up; angles in degrees);
-`--eye-auto` and `--grip-auto` go back to the automatic ones. `--setup` reads a
+`--eye-auto` and `--grip-auto` go back to the automatic ones. `--scale` sets
+the weapon's scale, `--length` the length it gets in inches, and `--scale-auto`
+goes back to the automatic size; `--fit character` sizes it to the
+character's hands (see [Size](#size)). `--setup` reads a
 saved `.weapon.json`. `--dry-run` bakes without writing. `--stock-download`,
 `--stock-style` and `--third-person` are the third-person animations above
 (files, a folder or a glob, comma separated); `--engine` names the s&box
 install the character's model and graph are copied from.
+
+```console
+$ toolgun weapon Grease_Gun.fbx --scale 1.3
+weapon   grease_gun (SMG, 56%), 32.1 in long, scale 1.3 (set by hand; automatic 1, size looks right)
+$ toolgun weapon Grease_Gun.fbx --fit character
+weapon   grease_gun (SMG, 56%), 31.8 in long, scale 1.288 (size looks right, times 1.29 to fit the Citizen's hands)
+```
 
 ## Limits
 
@@ -230,6 +278,16 @@ install the character's model and graph are copied from.
 - During a reload the character's own animation moves the hands: the Human's
   rifle reload passes the weapon to the left hand, and a shell carried by the
   file's own hand stays in the weapon instead of floating beside the character.
-- A launcher plays the Citizen's own RPG holdtype: its attack gesture tips
-  the launcher up, and its reload moves the right hand off the grip.
+- A launcher rests on the right shoulder, so its sights sit below the eye
+  (about 8 inches on the Citizen, 6 on the Human). Its fire is the Citizen's
+  own RPG gesture at a quarter of its strength, and its reload moves the right
+  hand off the grip.
 - A grenade sits partly inside the stock throw's open hand.
+- A two-handed swing that takes the handle far out of the left arm's reach
+  changes: the weapon is brought in towards the left shoulder, and a stock
+  swing that still lets go of the handle for long is left out while another
+  one holds (the bake's notes name it). A single swing of your own
+  (`--third-person`) is never left out, so its left hand can let go for a
+  moment.
+- Both characters share one weapon model. With **Fit to character**, the size
+  fitted to the character baked first stays when the other one is baked.
