@@ -20,9 +20,12 @@ uninstall toolgun, turn the hook off first.
 
 | | |
 |---|---|
-| Opening a project | Project, editor and library code is compiled once and loaded from a cache while it is unchanged; game mounts (Half-Life 2 and the rest) load beside the project instead of before it; garbage collection runs on several threads (half your processors), so the start pauses 1.4 s for it instead of 5; on Linux, the engine's checks for files that don't exist are answered from folder listings |
+| Opening a project | Project, editor and library code is compiled once and loaded from a cache while it is unchanged; game mounts (Half-Life 2 and the rest) load beside the project instead of before it; on Linux, the engine's checks for files that don't exist are answered from folder listings |
+| Garbage collection | Server GC with as many threads as the load needs (.NET's DATAS): opening picasso and playing it spends 11 s in GC pauses instead of 55 s, and the editor reads far less back from swap when memory is short |
+| MCP | The editor's MCP endpoint opens once the project has loaded, not after Steam's networking starts, so a slow Steam client no longer holds it back |
 | Compiling | Compiled assets and shaders are kept in a cache and restored when nothing changed |
 | Memory | Less of it: the compiler doesn't run for cached code, and memory left over from loading is given back before the editor window shows |
+| Native Linux | Works with Steam's native Linux build of s&box as well as under Proton |
 | macOS | What s&box needs to run under Wine; see [macOS](macOS) |
 
 The first launch after you change code or assets compiles as before and fills
@@ -66,6 +69,16 @@ checks for missing files itself:
 
 On a fast drive it makes no measurable difference. The Proton row comes from a
 second machine whose NTFS drive is an image file, slower than a real disk.
+
+picasso on the native Linux build, with the editor held to 8 GB of RAM and
+compressed swap, from start through 30 s of play:
+
+| Short of memory | Stock | With the hook |
+|---|---:|---:|
+| MCP answers | 338.7 s | 316.4 s |
+| Play until the scene runs | 60.8 s | 56.9 s |
+| Read back from swap | 12.6 GB | 8.6 GB |
+| GC pauses | 61.8 s | 20.8 s |
 
 ## When something goes wrong
 
