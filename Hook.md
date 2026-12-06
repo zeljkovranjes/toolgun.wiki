@@ -25,6 +25,7 @@ uninstall toolgun, turn the hook off first.
 | MCP | The editor's MCP endpoint opens once the project has loaded, not after Steam's networking starts, so a slow Steam client no longer holds it back |
 | Compiling | Compiled assets and shaders are kept in a cache and restored when nothing changed |
 | Memory | Less of it: the compiler doesn't run for cached code, and memory left over from loading is given back before the editor window shows |
+| Hot reloads | Code a hot reload replaced is let go, so the editor's memory stays flat over reloads instead of growing with each one (`reload`) |
 | Native Linux | Works with Steam's native Linux build of s&box as well as under Proton |
 | macOS | What s&box needs to run under Wine; see [macOS](macOS) |
 
@@ -144,6 +145,17 @@ compressed swap, from start through 30 s of play:
 | Play until the scene runs | 60.8 s | 56.9 s |
 | Read back from swap | 12.6 GB | 8.6 GB |
 | GC pauses | 61.8 s | 20.8 s |
+
+picasso on the native Linux build, hot reloaded 20 times (each reload edits a
+`.csx` script), per reload from the first to the twentieth:
+
+| Hot reloads | Stock | With the hook |
+|---|---:|---:|
+| .NET heap after a full collection | +132 MB | +0 MB |
+| Resident memory | +209 MB | +57 MB |
+| Script code generations alive after 20 reloads | 21 | 2 |
+
+![RSS, .NET heap and script generations alive over 20 hot reloads: stock, the hook before the reload patch, and with it](images/hook-reload-memory.png)
 
 ## When something goes wrong
 
