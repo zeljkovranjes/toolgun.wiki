@@ -15,18 +15,18 @@ $ toolgun project check ~/MyGame
 
 ## Start here
 
-1. [Installation](Installation): build toolgun and put it on the `PATH`.
-2. [Setup](Setup): no s&box yet, or one that does not run? toolgun sets it up.
-3. [Engine](Engine): how toolgun finds s&box.
-4. [Projects](Projects): show, list and check projects.
-5. [New projects](New-Projects): make a project from a template.
-6. [Doctor](Doctor): the machine, the install and what is out of date.
-7. [Update](Update): bring s&box up to date, through Steam or git.
-8. [Hook](Hook): a faster, lighter editor, changed in memory only.
-9. [macOS](macOS): the s&box editor on a Mac.
-10. [GUI](GUI): all of the above in a window.
-11. [Tools](Tools): the [Retargeter](Retargeter) for animations, the [Rigger](Rigger) for characters, the [Arm Retargeter](Arm-Retargeter) for first-person arms and weapons, the [Weapon Importer](Weapon-Importer) for weapon models, [Ragdoll and hitboxes](Ragdoll-and-hitboxes) for physics and hit detection, [LODs and collision](LODs-and-collision) for levels of detail and collision shapes, the [Material converter](Material-converter) for the materials of bought and downloaded packs, the [Unity importer](Unity-importer) for Unity packages, projects and games, the [Godot importer](Godot-importer) for Godot projects and exported games, the [Unreal importer](Unreal-importer) for Unreal projects and cooked games, [Asset check](Asset-check) for missing, broken and wasteful assets in a project, [Face shapes](Face-shapes) for giving one head's expressions and lipsync to another, and [Shader quality](Shader-quality) for shaders that get cheaper on low video settings.
-12. [Troubleshooting](Troubleshooting): when something does not run.
+1. [Installation](Installation)
+2. [Setup](Setup)
+3. [Engine](Engine)
+4. [Projects](Projects)
+5. [New projects](New-Projects)
+6. [Doctor](Doctor)
+7. [Update](Update)
+8. [Hook](Hook)
+9. [macOS](macOS)
+10. [GUI](GUI)
+11. [Tools](Tools)
+12. [Troubleshooting](Troubleshooting)
 
 Every command exits with 0 when it worked, 1 when it failed or a checked
 project has an error, and 2 for a bad command line.
