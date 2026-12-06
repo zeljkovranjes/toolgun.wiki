@@ -250,7 +250,7 @@ each side shows which graph drives it.
 - **Use the source's setup** gives the target its own skeleton (`.skel`, with the
   source's bone masks), an `.anim` per clip the graph plays, and the source's
   `.ag` rebased onto them. The new model plays that graph. The Human's graph
-  onto the Citizen writes its 307 clips in a few seconds.
+  onto the Citizen writes its 307 clips in about 3 seconds.
 - **Keep the target's setup, add the source's clips** on an AnimGraph2 target
   extends its `.ag` with a state machine that plays the added clips, chosen with
   `hr_smartport_clip` (by clip name; "Existing animations" plays the target's
@@ -268,6 +268,21 @@ each side shows which graph drives it.
 ```console
 $ toolgun retarget smart-port --source models/citizen_human/human.vmdl --graph models/citizen_human/animgraphs/human.ag --target Assets/models/citizen/citizen.vmdl --mode setup --to models/ported --name citizen_ag2
 ```
+
+A custom player model gets the Human's graph the same way. Here `dude.vmdl`, a
+textured character rigged with the [Rigger](Rigger), plays `human.ag`:
+
+```console
+$ toolgun retarget smart-port --source models/citizen_human/human.vmdl --graph models/citizen_human/animgraphs/human.ag --target Assets/models/targets/dude.vmdl --to models/ported --name human_dude
+```
+
+In s&box, `models/ported/human_dude.vmdl` is driven around a circle through the
+graph's own movement parameters (`move_x`, `move_groundspeed`,
+`move_rotationspeed`), set every frame as a character controller would: a
+walking lap, then a running lap.
+
+![The ported dude walking, then running, from the side](images/retarget-smartport-ag2-circle-side.gif)
+![The same laps from above](images/retarget-smartport-ag2-circle-top.gif)
 
 ## Command line
 
