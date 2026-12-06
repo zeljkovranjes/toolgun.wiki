@@ -32,6 +32,71 @@ The first launch after you change code or assets compiles as before and fills
 the cache; the gain comes from the next launch on. Nothing runs more work at
 once than s&box does, so the computer stays as responsive as without the hook.
 
+## The toolgun button
+
+With the hook on, the editor's title bar has a **TOOLGUN** button beside the
+project's badge, in toolgun's blue with the loading screen's colours under it.
+It sits in the row of title bar buttons, so it covers nothing and stays where
+it is when you move or reset the docks.
+
+![The TOOLGUN button in the editor's title bar, with its tooltip](images/hook-button.png)
+
+- **Click** opens toolgun's window on the project this editor has open, with
+  this editor's s&box install. Each editor gets its own toolgun window: a
+  second click brings that window to the front instead of opening another.
+- **Right-click** lists the tools, to open one straight away: Retargeter,
+  Rigger, Arm Retargeter, Weapon Importer, Ragdoll and hitboxes, LODs and
+  collision, Material converter, Face shapes, Asset check, Shader quality and
+  the importers.
+
+![The tools on right-click](images/hook-button-menu.png)
+
+![toolgun's window on the editor's project after a click](images/hook-button-window.png)
+
+The window can be opened the same way from a terminal:
+`toolgun-gui --session NAME --project PATH --engine DIR [--tool KEY]` opens
+toolgun on that project and install, or hands the request to the window
+already open for that session.
+
+## MCP tools
+
+With the hook on, the editor's own MCP server (the one `sbox-cli` and coding
+agents connect to) also has toolgun's tools, so an agent finds them with
+`search_tools` and runs them with `call_tool` beside s&box's own. Nothing is
+written to the s&box folder; they are gone when the hook is off.
+
+| Tool | What it does |
+|---|---|
+| `toolgun_asset_check` | Checks the project's assets (missing references, wrong capitals, stale or uncompiled files, oversized textures, unused files and the rest) and lists each finding with its fix |
+| `toolgun_retarget_map` | Shows which bone plays each humanoid role in a rig, and whether its motion fits a target |
+| `toolgun_retarget` | Retargets clips from FBX, glTF, BVH, VMDL and other rigs onto an s&box model, as a new model or added to one |
+| `toolgun_rig` | Rigs and skins an unrigged humanoid mesh, with a ragdoll and hitboxes |
+| `toolgun_ragdoll` | Fits physics bodies, joints and hitboxes to a rigged model |
+| `toolgun_lod` | Makes levels of detail and collision for a model |
+| `toolgun_material_scan` | Lists the materials in folders, packs, models and Unity or Unreal exports, and what each becomes |
+| `toolgun_material_convert` | Converts them into s&box materials with their textures |
+| `toolgun_weapon` | Turns a weapon model into an s&box weapon held by the Citizen or the Human |
+| `toolgun_face_shapes_list` | Lists a head's facial shapes |
+| `toolgun_face_shapes` | Copies expressions and visemes from one head onto another |
+| `toolgun_open_window` | Opens toolgun's window on the project for the user, optionally on one tool |
+| `prefab_create` | Saves game objects as a new prefab and links them to it |
+| `prefab_instances` | Lists a scene's prefab instances and whether each differs from its prefab |
+| `prefab_apply` | Writes an instance's changes into its prefab |
+| `prefab_revert` | Puts an instance back to its prefab |
+| `prefab_unlink` | Unlinks an instance from its prefab |
+
+The toolgun tools run the toolgun that started the editor on the open project
+and install, and answer with the command and what it printed. Paths can be
+absolute, relative to the project or its Assets, or an install asset path such
+as `models/citizen/citizen.vmdl`; what a tool writes into Assets is registered
+and compiled in the editor right away. A failed command comes back as a tool
+error with toolgun's message. Scenes, game objects, components, assets,
+compiling, play mode, the console and screenshots are s&box's own tools
+(`scene_tree`, `find_game_objects`, `set_component`, `asset_search`,
+`compile_status`, `play_start`, `read_console`, `editor_camera_screenshot`,
+`camera_screenshot` and others); placing a prefab is `create_game_object` with
+`prefab`.
+
 ## Performance
 
 bullshido (6 project assemblies, 970 asset compiles, 7 shaders) on a Ryzen 7
