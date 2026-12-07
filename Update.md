@@ -32,6 +32,9 @@ While s&box runs, the first line after the build is:
 | Option | What it does |
 |---|---|
 | `--engine DIR` | Update this install only |
+| `--branch NAME` | Switch to branch `NAME` and bring `sbox-editor` / `sbox-dev` up to date with it |
+| `--editor` | Bring `sbox-editor` (`2129370`) and `sbox-dev` up to date with the current branch |
+| `--restart-steam` | Close Steam before changing Steam manifests or user config, then start it again |
 | `--all` | Update every install that can be updated, without asking |
 | `--dry-run` | Say what would be done, and do nothing |
 
@@ -66,6 +69,55 @@ Steam's update flags are clear. When Steam gives up, toolgun says why, such as
 not enough disk space or no internet connection. Stopping toolgun does not stop
 Steam.
 
+## Branches and `sbox-editor`
+
+`toolgun branch` lists the branches available for an install, its active branch,
+and whether `sbox-editor` and `sbox-dev` match it. Pass a branch name to switch
+branches and sync the editor in one step:
+
+```console
+$ toolgun branch
+install      /mnt/sbox/home/.local/share/Steam/steamapps/common/sbox
+kind         Steam, public
+branch       public
+sbox-editor  Up to date (sbox-dev and sbox-editor (build 22976601) match public)
+
+  Branch              Build     Updated               Notes
+  * public            27072947  2026-12-01 22:57 UTC
+    staging           27125055  2026-12-03 19:24 UTC  Bleeding edge builds
+    borealis          27103817  2026-12-03 01:47 UTC  new renderer
+
+$ toolgun branch staging --restart-steam
+$ toolgun update --editor --restart-steam
+```
+
+| Option | What it does |
+|---|---|
+| `NAME` | Switch to this Steam beta branch or git branch and sync `sbox-editor` |
+| `--engine DIR` | Inspect or switch this install only |
+| `--restart-steam` | Restart Steam so manifest and `localconfig.vdf` edits take effect |
+| `--dry-run` | Print what would change without editing files or running commands |
+| `--json` | Print branch and `sbox-editor` status as JSON |
+
+On Steam installs, toolgun reads the available branches and their latest build
+IDs from Steam's `appcache/appinfo.vdf` for both s&box (`590830`) and
+`sbox-editor` (`2129370`). Switching a branch waits for s&box and its editor to
+close, restarts Steam when `--restart-steam` is given, updates `BetaKey` in
+`appmanifest_590830.acf` and `UserAppConfig` in each user's `localconfig.vdf`,
+queues validation (`StateFlags=6`, `FullValidateAfterNextUpdate=1`) on `590830`
+(which ships `sbox-dev`) and `2129370` (when installed), and triggers
+`steam://validate/590830` and `steam://validate/2129370` after Steam restarts.
+`toolgun update --editor` runs the validation step on the current branch so
+`sbox-dev` and `sbox-editor` match even when Steam has not queued an update on
+its own.
+
+In the GUI, the **Install** screen shows the selected install's branch,
+`sbox-editor` sync state, an **Update sbox-editor** button, and the **Branches**
+table with **Switch branch…** opening the update window with a **Restart Steam
+if running** toggle and live console.
+
+![Install screen showing Branches and Update sbox-editor](images/update-branches.png)
+
 ## Checkouts
 
 People who build the open source editor from `sbox-public` have no Steam
@@ -73,6 +125,13 @@ install to update. For a checkout, toolgun runs `git pull --ff-only` in it,
 then its Setup, and shows their output as it comes. A pull that cannot
 fast-forward (local commits) stops with git's reason. Setup needs the .NET 10
 SDK.
+
+`toolgun branch` on a checkout lists local branches and `origin/*` refs.
+Switching branches refuses a dirty working tree, runs `git fetch --prune origin`,
+switches to the branch (`git switch` or `git checkout -B`), runs
+`git pull --ff-only`, and runs `Setup` so `sbox-dev` and native binaries match
+the new branch. `toolgun update --editor` pulls when the working tree is clean
+and runs `Setup` to rebuild `sbox-dev`.
 
 ## Performance
 
