@@ -86,6 +86,11 @@ drag its joint in the preview, or select it and press Ctrl+Left / Ctrl+Right
 Give a filename and a folder (**Choose folder…**), then **Save rig**. Files that
 exist are never overwritten. **Show in file manager** and **Copy path** follow.
 
+If the only errors are stretching or folding, bend the affected joints in
+**Test**. To keep the rig as it is, tick **Save despite deformation errors**
+in **Rig** or **Save**. This doesn't repair the mesh. Generating a new rig
+clears the checkbox.
+
 ![Ragdoll and hitboxes in the Save step](images/rigger-ragdoll.png)
 
 **Ragdoll and hitboxes**, on by default, gives a saved VMDL physics bodies,
@@ -134,9 +139,11 @@ Saved 1 file in …
 | Centerline | `--centerline X` (centimetres) |
 | A point you moved | `--point ROLE=X,Y,Z` (repeat it) |
 | Refine with the hand model | `--hand-prior` |
+| Save despite deformation errors | `--allow-deformation-errors` with `--to` |
 | Formats, filename, folder | `--to FILE.vmdl`, `--to FILE.fbx`, … (repeat it) |
 | Ragdoll and hitboxes | On by default for a `.vmdl`; `--no-ragdoll` leaves them out (`--ragdoll` says it explicitly) |
 | Other | `--pose auto\|t\|a1\|a2\|relaxed` the pose the mesh stands in; `--json` landmarks, bones and checks as JSON; `--timing` |
 
-It exits with 0 when the rig passed its checks, and 1 when it didn't; nothing is
-saved then.
+A successful export returns 0, even if you allowed deformation errors.
+The report still lists those errors and `--json` still shows `"passed": false`.
+Without `--to`, a failed validation always returns 1.
